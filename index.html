@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>열역학 제1법칙과 실생활 현상</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Pretendard Web Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+    <!-- KaTeX Math Rendering Library -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        /* 전체 기본 스타일 및 다크 과학 대시보드 테마 */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            background: radial-gradient(circle at 15% 10%, #172554 0%, #0f172a 42%, #020617 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        /* 스크롤바 정제 */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* 글래스모피즘 패널 */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.7);
+        }
+
+        /* 탭 버튼 활성 상태 */
+        .tab-btn {
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+        }
+        .tab-btn:hover:not(.tab-active) {
+            background-color: rgba(51, 65, 85, 0.7);
+            transform: translateY(-1px);
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+            color: #ffffff !important;
+            border-color: rgba(96, 165, 250, 0.65) !important;
+            box-shadow: 0 6px 20px -4px rgba(37, 99, 235, 0.55);
+        }
+
+        /* 캔버스 터치 제어 */
+        canvas {
+            touch-action: none;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 커스텀 슬라이더 스타일 */
+        input[type="range"].scrubber {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 999px;
+            background: #1e293b;
+            outline: none;
+        }
+        input[type="range"].scrubber::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #38bdf8;
+            border: 2px solid #0f172a;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+        input[type="range"].scrubber::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type="range"].scrubber::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #38bdf8;
+            border: 2px solid #0f172a;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+            cursor: pointer;
+        }
+
+        /* KaTeX 폰트 색상/크기 조화 */
+        .katex {
+            font-size: 1.03em;
+        }
+        .math-badge .katex {
+            font-size: 0.96em;
+        }
+    </style>
+</head>
+<body class="flex flex-col overflow-x-hidden selection:bg-blue-500/30">
+
+    <!-- 상단 헤더: 부제 제거, 주제목 '열역학 제1법칙과 실생활 현상', 태그 '고2 역학과 에너지' -->
+    <header class="glass-panel sticky top-0 z-50 px-4 py-3 border-b border-slate-700/50">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-orange-500 to-rose-600 flex items-center justify-center text-white text-lg shadow-lg shadow-orange-500/25 ring-1 ring-white/20">
+                    <i class="fa-solid fa-fire-burner"></i>
+                </div>
+                <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-white flex flex-wrap items-center gap-2">
+                    <span>열역학 제1법칙과 실생활 현상</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30">고2 역학과 에너지</span>
+                </h1>
+            </div>
+
+            <!-- 상단 열역학 제1법칙 수식 배지 -->
+            <div class="hidden sm:flex items-center gap-2.5 bg-slate-900/90 px-4 py-1.5 rounded-xl border border-slate-700/70">
+                <span class="text-xs text-slate-400 font-medium">열역학 제1법칙 :</span>
+                <span id="headerEquation" class="text-sm font-bold text-amber-400">
+                    \( Q = \Delta U + W \)
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 5가지 실생활 모듈 네비게이션 탭 -->
+    <nav class="max-w-7xl mx-auto w-full px-3 pt-3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 bg-slate-900/65 p-1.5 rounded-2xl border border-slate-800/90">
+            <button id="tabCooker" onclick="switchTab('cooker')" class="tab-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 bg-slate-800/80 text-slate-200">
+                <i class="fa-solid fa-kitchen-set text-amber-400"></i>
+                <span>1. 압력솥</span>
+            </button>
+            <button id="tabSoda" onclick="switchTab('soda')" class="tab-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 bg-slate-800/80 text-slate-200">
+                <i class="fa-solid fa-bottle-droplet text-cyan-400"></i>
+                <span>2. 탄산음료 뚜껑</span>
+            </button>
+            <button id="tabCloud" onclick="switchTab('cloud')" class="tab-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 bg-slate-800/80 text-slate-200">
+                <i class="fa-solid fa-cloud-sun text-sky-400"></i>
+                <span>3. 구름 생성</span>
+            </button>
+            <button id="tabFoehn" onclick="switchTab('foehn')" class="tab-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 bg-slate-800/80 text-slate-200">
+                <i class="fa-solid fa-mountain-sun text-orange-400"></i>
+                <span>4. 높새바람</span>
+            </button>
+            <button id="tabIgniter" onclick="switchTab('igniter')" class="tab-btn px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 bg-slate-800/80 text-slate-200 col-span-2 sm:col-span-1">
+                <i class="fa-solid fa-fire-flame-curved text-rose-400"></i>
+                <span>5. 불꽃 점화기</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="max-w-7xl mx-auto w-full p-3 md:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+
+        <!-- 좌측: 듀얼 캔버스 & 하단 제어 바 (8 cols) -->
+        <section class="lg:col-span-8 flex flex-col gap-4">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <!-- 1) 실생활 현상 시각화 캔버스 -->
+                <div class="glass-panel p-3 rounded-2xl flex flex-col">
+                    <div class="flex justify-between items-center gap-2 mb-2 px-1 min-h-[26px]">
+                        <span class="text-xs font-bold text-slate-100 flex items-center gap-1.5 truncate">
+                            <i id="realIcon" class="fa-solid fa-kitchen-set text-amber-400"></i>
+                            <span id="realTitle">1. 압력솥 (등적 가열 과정)</span>
+                        </span>
+                        <span id="realBadge" class="math-badge shrink-0 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 border border-slate-700">
+                            등적 과정 (\(\Delta V = 0\))
+                        </span>
+                    </div>
+                    <div class="w-full aspect-square bg-slate-950 rounded-xl border border-slate-800/90 relative overflow-hidden">
+                        <canvas id="realCanvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- 2) 실시간 P-V 그래프 캔버스 -->
+                <div class="glass-panel p-3 rounded-2xl flex flex-col">
+                    <div class="flex flex-wrap justify-between items-center gap-1.5 mb-2 px-1 min-h-[26px]">
+                        <span class="text-xs font-bold text-slate-100 flex items-center gap-1.5">
+                            <i class="fa-solid fa-chart-line text-blue-400"></i>
+                            <span>실시간 P-V 그래프</span>
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <!-- 등온선 표시 체크박스: 기본값 체크 해제 -->
+                            <label class="flex items-center gap-1 text-[10px] font-medium text-slate-200 bg-slate-900 px-2 py-0.5 rounded-full border border-slate-700 cursor-pointer hover:bg-slate-800 transition select-none">
+                                <input type="checkbox" id="chkShowIsotherms" class="w-3 h-3 accent-amber-500 rounded cursor-pointer">
+                                <span>등온선 표시</span>
+                            </label>
+                            <span id="pvProcessName" class="math-badge text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/35">
+                                등적 과정 (\(\Delta V = 0\))
+                            </span>
+                        </div>
+                    </div>
+                    <div class="w-full aspect-square bg-slate-950 rounded-xl border border-slate-800/90 relative overflow-hidden">
+                        <canvas id="pvCanvas"></canvas>
+                        <!-- 범례 -->
+                        <div class="pointer-events-none absolute top-2 right-2 bg-slate-900/85 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[9.5px] text-slate-300 border border-slate-700/70 flex flex-wrap gap-x-2.5 gap-y-0.5 justify-end">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-0.5 border-t border-dashed border-amber-400 inline-block"></span>등온선</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-0.5 bg-sky-400 inline-block"></span>경로</span>
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-[2px] bg-blue-500/35 border border-blue-400 inline-block"></span><span id="legendWorkMath">면적 = 일(\(W\))</span></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 하단 시뮬레이션 컨트롤 바 (진행률 스크러버 + 버튼 + 모듈별 조작부) -->
+            <div class="glass-panel p-3.5 rounded-2xl flex flex-col gap-3">
+                <!-- 타임라인 스크러버: 학생이 원하는 시점으로 드래그 탐구 가능 -->
+                <div class="flex items-center gap-3 px-1">
+                    <span class="text-[11px] font-semibold text-slate-400 shrink-0">진행률</span>
+                    <div class="relative flex-1 flex items-center">
+                        <input type="range" id="progressScrubber" min="0" max="1000" value="0" class="scrubber w-full">
+                        <!-- 높새바람 50% 정상 마커 -->
+                        <div id="scrubberPeakMarker" class="hidden pointer-events-none absolute left-1/2 -translate-x-1/2 -top-3.5 text-[9px] font-bold text-amber-400 whitespace-nowrap">
+                            ▼ 정상(50%)
+                        </div>
+                    </div>
+                    <span id="progressPercent" class="text-[11px] font-mono font-bold text-sky-400 w-10 text-right shrink-0">0%</span>
+                </div>
+
+                <!-- 실행/초기화 버튼 및 모듈별 변수 컨트롤 -->
+                <div class="flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2 flex-1 min-w-[230px]">
+                        <button id="btnAction" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25 active:scale-[0.98]">
+                            <i id="iconAction" class="fa-solid fa-play"></i>
+                            <span id="txtAction">가열하기</span>
+                        </button>
+                        <button id="btnReset" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition active:scale-[0.98]" title="초기화">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> 초기화
+                        </button>
+                    </div>
+
+                    <!-- 모듈별 파라미터 컨트롤 영역 -->
+                    <div id="moduleControls" class="flex items-center gap-2.5 bg-slate-900/90 px-3 py-2 rounded-xl border border-slate-700/70 flex-wrap text-xs">
+                        <!-- JS로 동적 삽입 -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 우측: 에너지 증감 카드 & 실시간 물리량 & 교과서 원리 해설 (4 cols) -->
+        <section class="lg:col-span-4 flex flex-col gap-4">
+
+            <!-- 열역학 제1법칙 에너지 증감 카드 -->
+            <div class="glass-panel p-4 rounded-2xl space-y-3">
+                <h2 class="text-sm font-bold text-slate-100 flex items-center justify-between border-b border-slate-800 pb-2.5">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-scale-balanced text-amber-400"></i>
+                        <span>열역학 제1법칙 에너지 증감</span>
+                    </span>
+                    <span id="cardFormulaBadge" class="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg border border-emerald-500/25">
+                        \( Q = \Delta U + W \)
+                    </span>
+                </h2>
+
+                <!-- 탭별로 단일 3열 카드 또는 높새바람 2구간 카드로 동적 렌더링 -->
+                <div id="energyCardsContainer"></div>
+
+                <!-- 실시간 거시 상태 변수 (P, V, T) -->
+                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800/80 text-center bg-slate-900/65 p-2.5 rounded-xl">
+                    <div>
+                        <span class="text-[10px] text-slate-400 block mb-0.5">압력 (\(P\))</span>
+                        <span id="valP" class="text-xs font-mono font-bold text-slate-100">100 kPa</span>
+                    </div>
+                    <div class="border-x border-slate-800">
+                        <span class="text-[10px] text-slate-400 block mb-0.5">부피 (\(V\))</span>
+                        <span id="valV" class="text-xs font-mono font-bold text-slate-100">10.0 L</span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-slate-400 block mb-0.5">온도 (\(T\))</span>
+                        <span id="valT" class="text-xs font-mono font-bold text-slate-100">300 K</span>
+                        <span id="valTC" class="text-[10px] font-mono text-sky-300 block">(27℃)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 교과서 원리 해설 카드 -->
+            <div class="glass-panel p-4 rounded-2xl flex-1 flex flex-col justify-between space-y-3 border border-slate-700/50">
+                <div>
+                    <h3 class="text-xs font-bold text-amber-400 flex items-center gap-2 mb-2.5 pb-1.5 border-b border-slate-800/80">
+                        <i class="fa-solid fa-graduation-cap text-sm"></i>
+                        <span>교과서 원리 해설</span>
+                    </h3>
+                    <div id="explainContent" class="text-[12.5px] text-slate-200 leading-relaxed space-y-2">
+                        <!-- JS로 동적 삽입 -->
+                    </div>
+                </div>
+
+                <!-- 핵심 포인트 박스 -->
+                <div class="space-y-2">
+                    <div class="bg-slate-900/90 p-3 rounded-xl border border-amber-500/20 text-[11.5px] text-slate-300 flex items-start gap-2.5 leading-snug">
+                        <i class="fa-solid fa-lightbulb text-amber-400 text-sm mt-0.5 shrink-0"></i>
+                        <span id="explainTip"></span>
+                    </div>
+                    <div id="physicsNote" class="text-[10px] text-slate-400 px-1 leading-snug">
+                        <!-- 이상기체 계산 기준 안내 -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * =========================================================================
+         * 실생활 열역학 현상 & P-V 그래프 시뮬레이터
+         * 단위계: P (kPa), V (L), T (K)  =>  1 kPa·L = 1 J (정확한 에너지 단위 일치!)
+         * 기체 모델: 공기·이원자 기체 근사 (단열 지수 γ = 1.4, 정적 몰비열 C_v = 2.5 nR)
+         * 각 탭에서 초기 상태 (P0, V0, T0)로부터 nR = P0*V0 / T0 로 정밀 통일하여
+         * P-V 적분 일(W), 내부에너지 변화(ΔU), 열량(Q)이 수학적 오차 0으로 일치함.
+         * =========================================================================
+         */
+
+        const GAMMA = 1.4; // 단열 지수 (Cp / Cv)
+        const CV_FACTOR = 2.5; // 이원자 기체 정적 비열 계수 (1 / (γ - 1) = 2.5)
+
+        // 전역 시뮬레이션 상태
+        const state = {
+            currentTab: 'cooker',   // 'cooker' | 'soda' | 'cloud' | 'foehn' | 'igniter'
+            isPlaying: false,
+            progress: 0.0,          // 0.0 ~ 1.0
+            lastTime: 0,
+
+            // 모듈별 인터랙티브 옵션
+            cookerPower: 2,         // 1(약불), 2(중불), 3(강불)
+            sodaPStart: 250,        // 초기 병 내부 압력 (180 ~ 350 kPa)
+            foehnPeakReached: false,// 높새바람 정상(0.5) 자동 정지 플래그
+            igniterMode: 'rapid',   // 'rapid'(단열 Q=0) | 'slow'(열 손실 Q<0)
+
+            // 실시간 거시 물리량
+            P: 100, V: 10, T: 300,
+            Q: 0, dU: 0, W: 0,
+            // 높새바람 2구간 분리 물리량
+            Q1: 0, dU1: 0, W1: 0,
+            Q2: 0, dU2: 0, W2: 0,
+
+            // 모듈별 기준 프리셋 (실제 물리 온도/압력 검증 완료)
+            cooker: { P0: 100, V0: 10.0, T0: 300, T1: 393, P1: 131 }, // 27°C -> 120°C
+            soda:   { V0: 8.0, T0: 278, P1: 100 },                    // 냉장 5°C(278K), 1기압까지 팽창
+            cloud:  { P0: 100, V0: 10.0, T0: 298, T_dew: 285, T1: 268, altMax: 3000, altDew: 1300 }, // 25°C -> 12°C(이슬점) -> -5°C
+            foehn:  { P_sea: 100, V0: 10.0, T0: 293, P_peak: 82, T_peak: 283, mountainH: 1700 }, // 동해 20°C -> 정상 10°C -> 영서 26.5°C
+            igniter:{ P0: 100, V0: 12.0, V1: 2.0, T0: 293, T_ignite: 520, gammaSlow: 1.07 } // 20°C -> 빠름 327°C(발화) / 느림 59°C(불발)
+        };
+
+        // 캔버스 참조
+        const realCanvas = document.getElementById('realCanvas');
+        const realCtx = realCanvas.getContext('2d');
+        const pvCanvas = document.getElementById('pvCanvas');
+        const pvCtx = pvCanvas.getContext('2d');
+
+        // 논리 CSS 크기 저장 (HiDPI 대응용)
+        let realSize = { w: 400, h: 400 };
+        let pvSize = { w: 400, h: 400 };
+
+        // 파티클 데이터 (기체 분자, 안개, 빗방울, 불꽃, 연기 등)
+        const gasParticles = Array.from({ length: 46 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            vx: (Math.random() - 0.5) * 2,
+            vy: (Math.random() - 0.5) * 2,
+            r: Math.random() * 1.4 + 2.0
+        }));
+
+        const mistParticles = Array.from({ length: 34 }, () => ({
+            x: 0, y: 0, vx: 0, vy: 0, r: 0, life: 0, maxLife: 1
+        }));
+
+        const rainDrops = Array.from({ length: 28 }, (_, i) => ({
+            offsetX: (Math.random() - 0.5) * 48,
+            phase: (i / 28) + Math.random() * 0.2,
+            len: 9 + Math.random() * 6
+        }));
+
+        const sparkParticles = Array.from({ length: 28 }, () => ({
+            angle: Math.random() * Math.PI * 2,
+            dist: Math.random(),
+            speed: 0.6 + Math.random() * 1.2,
+            size: 2 + Math.random() * 5,
+            phase: Math.random()
+        }));
+
+        // --- 유틸리티: KaTeX 안전 렌더링 헬퍼 ---
+        function renderMathSafe(targetEl) {
+            if (!targetEl || typeof window.renderMathInElement !== 'function') return;
+            try {
+                window.renderMathInElement(targetEl, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '\\(', right: '\\)', display: false },
+                        { left: '\\[', right: '\\]', display: true }
+                    ],
+                    throwOnError: false,
+                    strict: 'ignore'
+                });
+            } catch (err) {
+                console.warn('KaTeX rendering skipped:', err);
+            }
+        }
+
+        // --- 유틸리티: 보조선/라운드 박스/화살표 헬퍼 ---
+        function getNR(tab = state.currentTab) {
+            if (tab === 'cooker') return (state.cooker.P0 * state.cooker.V0) / state.cooker.T0;
+            if (tab === 'soda')   return (state.sodaPStart * state.soda.V0) / state.soda.T0;
+            if (tab === 'cloud')  return (state.cloud.P0 * state.cloud.V0) / state.cloud.T0;
+            if (tab === 'foehn')  return (state.foehn.P_sea * state.foehn.V0) / state.foehn.T0;
+            return (state.igniter.P0 * state.igniter.V0) / state.igniter.T0;
+        }
+
+        // 높새바람 정상 및 영서 상태 정밀 계산
+        function getFoehnStates() {
+            const f = state.foehn;
+            const nR = (f.P_sea * f.V0) / f.T0;
+            const V_peak = (nR * f.T_peak) / f.P_peak; // 11.779 L
+            // 2구간: 정상 -> 영서 (건조 단열 압축, γ = 1.4)
+            const V_west = V_peak * Math.pow(f.P_peak / f.P_sea, 1 / GAMMA); // 10.222 L
+            const T_west = f.T_peak * Math.pow(f.P_sea / f.P_peak, (GAMMA - 1) / GAMMA); // 299.5 K (26.5°C)
+            return { nR, V_peak, V_west, T_west };
+        }
+
+        // 탄산음료 최종 상태 정밀 계산
+        function getSodaEndState() {
+            const s = state.soda;
+            const P0 = state.sodaPStart;
+            const V1 = s.V0 * Math.pow(P0 / s.P1, 1 / GAMMA);
+            const T1 = s.T0 * Math.pow(s.V0 / V1, GAMMA - 1);
+            return { P0, V1, T1 };
+        }
+
+        // 온도(200~620K)를 직관적인 색상(파랑 → 하늘 → 주황 → 빨강)으로 매핑
+        function tempToColor(T) {
+            const clamped = Math.max(200, Math.min(620, T));
+            const ratio = (clamped - 200) / 420; // 0 (매우 차가움) ~ 1 (매우 뜨거움)
+            const hue = 225 - ratio * 225; // 225°(파랑) -> 0°(빨강)
+            const sat = 88;
+            const light = 62 - Math.abs(ratio - 0.5) * 6;
+            return `hsl(${hue}, ${sat}%, ${light}%)`;
+        }
+
+        // 캔버스 라운드 필 텍스트 배지
+        function drawPillLabel(ctx, text, x, y, bgColor, textColor, borderColor = null, align = 'center', font = 'bold 10px Pretendard') {
+            ctx.save();
+            ctx.font = font;
+            const metrics = ctx.measureText(text);
+            const pw = metrics.width + 12;
+            const ph = 18;
+            let bx = x - pw / 2;
+            if (align === 'left') bx = x;
+            else if (align === 'right') bx = x - pw;
+            const by = y - ph / 2;
+
+            ctx.fillStyle = bgColor;
+            ctx.beginPath();
+            ctx.roundRect(bx, by, pw, ph, 6);
+            ctx.fill();
+            if (borderColor) {
+                ctx.strokeStyle = borderColor;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = textColor;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, bx + pw / 2, y + 0.5);
+            ctx.restore();
+        }
+
+        // 5개 실생활 모듈 메타데이터 및 교과서 해설 (모든 기호 LaTeX 적용)
+        const moduleSpecs = {
+            cooker: {
+                title: "1. 압력솥 (등적 가열 과정)",
+                icon: "fa-kitchen-set",
+                iconColor: "text-amber-400",
+                badge: "등적 과정 (\\(\\Delta V = 0\\))",
+                actionTxt: "가열하기",
+                equation: "Q = \\Delta U \\quad (W = 0)",
+                explain: `
+                    <p><b>압력솥은 대표적인 등적 과정입니다.</b></p>
+                    <p>무거운 뚜껑과 패킹으로 밀폐되어 부피가 변하지 않으므로(\\( \\Delta V = 0 \\)), 외부에 하는 일은 <b>\\( W = 0 \\)</b>입니다.</p>
+                    <p>따라서 가스불에서 공급한 열량(\\( Q > 0 \\))이 모두 내부 에너지 증가(\\( \\Delta U > 0 \\))에 쓰여 온도와 압력이 함께 상승합니다. 높은 압력 덕분에 물이 약 \\( 120^\\circ\\text{C} \\)(\\( 393\\text{ K} \\))의 고온에서 끓으므로 밥이 훨씬 빨리 익습니다.</p>
+                `,
+                tip: "핵심 포인트: 부피 변화가 없으므로(\\( \\Delta V = 0 \\)) P-V 그래프에서 수직선으로 그려지며, 곡선 아래 면적(\\( W \\))이 \\( 0 \\)입니다.",
+                note: "※ 계산 기준: 밀폐 공기 이상기체(\\( V = 10.0\\text{ L} \\), \\( 27^\\circ\\text{C} \\to 120^\\circ\\text{C} \\), \\( P: 100 \\to 131\\text{ kPa} \\), \\( 1\\text{ kPa}\\cdot\\text{L}=1\\text{ J} \\)). 실제 압력솥 내부 총압력은 수증기 포화압력이 더해져 약 \\( 200\\text{ kPa} \\)에 이릅니다."
+            },
+            soda: {
+                title: "2. 탄산음료 뚜껑 개봉 (단열 팽창)",
+                icon: "fa-bottle-droplet",
+                iconColor: "text-cyan-400",
+                badge: "단열 팽창 (\\(Q = 0, W > 0\\))",
+                actionTxt: "뚜껑 열기",
+                equation: "0 = \\Delta U + W \\implies \\Delta U = -W",
+                explain: `
+                    <p><b>차가운 탄산음료 뚜껑을 여는 순간은 순식간에 일어나는 단열 팽창 과정입니다.</b></p>
+                    <p>외부와 열을 주고받을 틈이 없어(\\( Q = 0 \\)) 병 속 고압 기체가 밖으로 밀고 나오면서 외부에 일(\\( W > 0 \\))을 합니다.</p>
+                    <p>자신의 내부 에너지를 써서 일을 하므로(\\( \\Delta U = -W < 0 \\)) 기체의 온도가 영하로 급격히 떨어지고, 입구 주변의 수증기가 응결하여 하얀 <b>김(안개)</b>이 생깁니다.</p>
+                `,
+                tip: "핵심 포인트: 초기 병 속 압력이 높을수록 더 크게 팽창(\\( W \\) 증가)하며 온도 하강폭(\\( |\\Delta T| \\))도 커져 더 진한 김이 발생합니다.",
+                note: "※ 계산 기준: 냉장 탄산음료(\\( T_1 = 5^\\circ\\text{C} = 278\\text{ K} \\), \\( V_1 = 8.0\\text{ L} \\))가 대기압(\\( 100\\text{ kPa} \\))까지 \\( \\gamma = 1.4 \\)로 단열 팽창. 실제 김은 외부 공기와 즉시 섞여 상온으로 돌아옵니다."
+            },
+            cloud: {
+                title: "3. 구름 생성과 상승 기류 (단열 팽창)",
+                icon: "fa-cloud-sun",
+                iconColor: "text-sky-400",
+                badge: "단열 팽창 (\\(Q = 0, W > 0\\))",
+                actionTxt: "공기 상승시키기",
+                equation: "0 = \\Delta U + W \\implies \\Delta U = -W",
+                explain: `
+                    <p><b>태양에 달궈진 지면 위의 공기가 상승할 때 단열 팽창이 일어납니다.</b></p>
+                    <p>고도가 높아질수록 주변 기압이 낮아지므로 공기 덩어리가 스스로 팽창하며 주위에 일(\\( W > 0 \\))을 합니다.</p>
+                    <p>열 출입 없이(\\( Q = 0 \\)) 일을 하므로 내부 에너지가 감소(\\( \\Delta U < 0 \\))해 온도가 하강하며, 약 \\( 1300\\text{ m} \\) 상공에서 이슬점(\\( 12^\\circ\\text{C} \\))에 도달하면 수증기가 응결하여 <b>구름</b>이 형성됩니다.</p>
+                `,
+                tip: "핵심 포인트: P-V 그래프의 공기 덩어리가 이슬점(\\( 285\\text{ K} \\)) 등온선을 지나는 순간부터 구름이 만들어지기 시작합니다.",
+                note: "※ 계산 기준: 지표면 \\( 25^\\circ\\text{C}(100\\text{ kPa}) \\)에서 건조 단열 감률(\\( 1^\\circ\\text{C}/100\\text{ m} \\), \\( \\gamma = 1.4 \\))로 \\( 3000\\text{ m} \\) 상공 \\( -5^\\circ\\text{C}(69\\text{ kPa}) \\)까지 상승하는 모델입니다."
+            },
+            foehn: {
+                title: "4. 높새바람과 푄 현상 (단열 압축)",
+                icon: "fa-mountain-sun",
+                iconColor: "text-orange-400",
+                badge: "2단계: 팽창 → 압축",
+                actionTxt: "1단계: 정상으로 상승 (단열 팽창)",
+                equation: "Q = 0,\\ \\Delta U = -W",
+                explain: `
+                    <p><b>1구간 (동해 → 정상):</b> 동해의 습한 공기(\\( T = 20^\\circ\\text{C} \\))가 태백산맥을 오르며 단열 팽창(\\( W_1 > 0 \\))하여 기온이 내려가고(\\( T = 10^\\circ\\text{C} \\)), 수증기가 응결해 비를 뿌립니다.</p>
+                    <p><b>2구간 (정상 → 영서):</b> 비를 내린 뒤 건조해진 공기가 서쪽 사면을 내려오며 기압 증가로 <b>단열 압축</b>(\\( W_2 < 0 \\))을 받습니다. 외부에서 받은 일(\\( -W_2 > 0 \\))만큼 내부 에너지가 증가해 동해보다 더 <b>고온 건조한 바람</b>(\\( T \\approx 26.5^\\circ\\text{C} \\))이 됩니다.</p>
+                `,
+                tip: "핵심 포인트: 버튼을 두 번에 나누어 눌러 <b>정상 도착 시점</b>과 <b>영서 하강 과정</b>의 P-V 궤적 및 3개 등온선(\\( 20^\\circ\\text{C}, 10^\\circ\\text{C}, 26.5^\\circ\\text{C} \\))을 비교해 보세요.",
+                note: "※ 실제로 1구간 상승 중 비가 내릴 때는 수증기 응결 잠열이 방출되어 온도 하강폭이 줄기 때문에(\\( \\approx 0.5^\\circ\\text{C}/100\\text{ m} \\)), 2구간 하강 후 영서 지방이 동해보다 더 따뜻해집니다."
+            },
+            igniter: {
+                title: "5. 불꽃 점화기 (단열 압축 발화)",
+                icon: "fa-fire-flame-curved",
+                iconColor: "text-rose-400",
+                badge: "단열 압축 (\\(Q = 0, W \\ll 0\\))",
+                actionTxt: "피스톤 빠르게 누르기",
+                equation: "0 = \\Delta U + W \\implies \\Delta U = -W \\gg 0",
+                explain: `
+                    <p><b>압축 용기 안의 피스톤을 매우 빠르게 누르면 강한 단열 압축이 일어납니다.</b></p>
+                    <p>열이 빠져나갈 틈 없이(\\( Q = 0 \\)) 외부에서 순식간에 큰 압축 일(\\( W \\ll 0 \\))을 해주므로, 받은 일만큼 내부 에너지가 폭발적으로 증가(\\( \\Delta U = -W \\gg 0 \\))합니다.</p>
+                    <p>내부 온도가 \\( 327^\\circ\\text{C} \\)(\\( 600\\text{ K} \\))까지 치솟아 솜의 발화점(\\( \\approx 247^\\circ\\text{C}, 520\\text{ K} \\))을 넘으면서 불이 붙습니다.</p>
+                `,
+                tip: "핵심 포인트: 압축 속도를 <b>'천천히 (열 손실)'</b>로 바꿔 보면, 열이 밖으로 빠져나가(\\( Q < 0 \\)) 온도가 \\( 59^\\circ\\text{C} \\)에 머물러 불이 붙지 않습니다.",
+                note: "※ 계산 기준: 초기 \\( 20^\\circ\\text{C}, 100\\text{ kPa}, 12\\text{ L} \\)를 \\( 2.0\\text{ L} \\)까지 압축(\\( 6:1 \\)). 빠름: \\( \\gamma = 1.4 \\), 느림: 폴리트로픽 \\( n = 1.07 \\)."
+            }
+        };
+
+        // =========================================================================
+        // 1. 압력솥 시뮬레이션 씬 (등적 가열)
+        // =========================================================================
+        function renderCookerScene(dt, progress) {
+            const { w, h } = realSize;
+            const ctx = realCtx;
+            ctx.clearRect(0, 0, w, h);
+
+            // 배경 주방 무드 그라데이션
+            const bg = ctx.createLinearGradient(0, 0, 0, h);
+            bg.addColorStop(0, '#0f172a');
+            bg.addColorStop(0.75, '#1e293b');
+            bg.addColorStop(1, '#090d16');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, w, h);
+
+            const scale = Math.min(w, h) / 380;
+            const cx = w / 2;
+            const cy = h * 0.56;
+            const now = performance.now() * 0.001;
+
+            // 조리대 상판
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, cy + 92 * scale, w, h);
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(0, cy + 90 * scale, w, 3 * scale);
+
+            // 가스레인지 버너 & 삼발이
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(cx - 72 * scale, cy + 78 * scale, 144 * scale, 12 * scale);
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 4 * scale;
+            ctx.beginPath();
+            ctx.moveTo(cx - 64 * scale, cy + 78 * scale);
+            ctx.lineTo(cx - 50 * scale, cy + 62 * scale);
+            ctx.moveTo(cx + 64 * scale, cy + 78 * scale);
+            ctx.lineTo(cx + 50 * scale, cy + 62 * scale);
+            ctx.stroke();
+
+            // 불꽃 애니메이션 (가열 세기 슬라이더 1~3 및 재생 상태 연동)
+            const flameActive = progress > 0 || state.isPlaying;
+            const powerRatio = state.cookerPower / 2; // 0.5 ~ 1.5
+            if (flameActive) {
+                const flameCount = 9;
+                for (let i = 0; i < flameCount; i++) {
+                    const fx = cx + (i - (flameCount - 1) / 2) * 14 * scale;
+                    const wobble = Math.sin(now * 16 + i * 1.4) * 3 * scale;
+                    const fh = (14 + progress * 10) * powerRatio * scale + Math.sin(now * 12 + i) * 3 * scale;
+                    const fGrad = ctx.createLinearGradient(fx, cy + 76 * scale, fx, cy + 76 * scale - fh);
+                    fGrad.addColorStop(0, '#38bdf8');
+                    fGrad.addColorStop(0.35, '#60a5fa');
+                    fGrad.addColorStop(0.65, '#f59e0b');
+                    fGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+                    ctx.fillStyle = fGrad;
+                    ctx.beginPath();
+                    ctx.moveTo(fx - 7 * scale, cy + 76 * scale);
+                    ctx.quadraticCurveTo(fx + wobble, cy + 76 * scale - fh * 1.15, fx + 7 * scale, cy + 76 * scale);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+
+                // 외부 열 유입 화살표 (Q > 0)
+                ctx.save();
+                ctx.strokeStyle = 'rgba(248, 113, 113, 0.9)';
+                ctx.fillStyle = 'rgba(248, 113, 113, 0.9)';
+                ctx.lineWidth = 2.5 * scale;
+                const shift = (now * 28) % 14;
+                for (const ox of [-48, 0, 48]) {
+                    const ay = cy + 68 * scale - shift * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(cx + ox * scale, ay + 12 * scale);
+                    ctx.lineTo(cx + ox * scale, ay);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(cx + ox * scale, ay - 5 * scale);
+                    ctx.lineTo(cx + (ox - 4) * scale, ay + 2 * scale);
+                    ctx.lineTo(cx + (ox + 4) * scale, ay + 2 * scale);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            // 압력솥 측면 손잡이
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.5 * scale;
+            ctx.beginPath();
+            ctx.roundRect(cx - 126 * scale, cy - 66 * scale, 40 * scale, 18 * scale, 6 * scale);
+            ctx.roundRect(cx + 86 * scale, cy - 66 * scale, 40 * scale, 18 * scale, 6 * scale);
+            ctx.fill();
+            ctx.stroke();
+
+            // 압력솥 본체 (스테인리스 금속 광택)
+            const potX = cx - 88 * scale;
+            const potY = cy - 60 * scale;
+            const potW = 176 * scale;
+            const potH = 122 * scale;
+
+            const metalGrad = ctx.createLinearGradient(potX, 0, potX + potW, 0);
+            metalGrad.addColorStop(0, '#475569');
+            metalGrad.addColorStop(0.25, '#cbd5e1');
+            metalGrad.addColorStop(0.55, '#64748b');
+            metalGrad.addColorStop(0.85, '#94a3b8');
+            metalGrad.addColorStop(1, '#334155');
+            ctx.fillStyle = metalGrad;
+            ctx.beginPath();
+            ctx.roundRect(potX, potY, potW, potH, [4 * scale, 4 * scale, 26 * scale, 26 * scale]);
+            ctx.fill();
+
+            // 내부 단면 관찰창
+            const inX = cx - 76 * scale;
+            const inY = cy - 49 * scale;
+            const inW = 152 * scale;
+            const inH = 100 * scale;
+            const heatTint = progress * 0.35;
+            ctx.fillStyle = `rgba(${15 + heatTint * 180}, ${23 + heatTint * 40}, ${42 - heatTint * 20}, 0.96)`;
+            ctx.beginPath();
+            ctx.roundRect(inX, inY, inW, inH, [2 * scale, 2 * scale, 18 * scale, 18 * scale]);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+            ctx.lineWidth = 1.5 * scale;
+            ctx.stroke();
+
+            // 물과 밥알 (하단)
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(inX, inY, inW, inH, [2 * scale, 2 * scale, 18 * scale, 18 * scale]);
+            ctx.clip();
+
+            const waterTop = inY + 62 * scale;
+            const waterGrad = ctx.createLinearGradient(0, waterTop, 0, inY + inH);
+            waterGrad.addColorStop(0, progress > 0.7 ? '#0284c7' : '#1d4ed8');
+            waterGrad.addColorStop(1, '#0f172a');
+            ctx.fillStyle = waterGrad;
+            ctx.beginPath();
+            ctx.moveTo(inX, waterTop);
+            for (let x = 0; x <= inW; x += 8 * scale) {
+                const wave = Math.sin(now * (3 + progress * 10) + x * 0.08) * (1.5 + progress * 3) * scale;
+                ctx.lineTo(inX + x, waterTop + wave);
+            }
+            ctx.lineTo(inX + inW, inY + inH);
+            ctx.lineTo(inX, inY + inH);
+            ctx.closePath();
+            ctx.fill();
+
+            // 끓는 기포
+            if (progress > 0.25) {
+                ctx.fillStyle = 'rgba(224, 242, 254, 0.55)';
+                for (let b = 0; b < 10; b++) {
+                    const bx = inX + 18 * scale + ((b * 31) % 116) * scale;
+                    const by = inY + inH - 12 * scale - ((now * (35 + progress * 55) + b * 23) % 32) * scale;
+                    ctx.beginPath();
+                    ctx.arc(bx, by, (1.8 + (b % 3)) * scale, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // 쌀알 -> 익은 밥알 색 변화
+            const riceR = Math.round(248 - progress * 4);
+            const riceG = Math.round(245 - progress * 8);
+            const riceB = Math.round(238 - progress * 90);
+            ctx.fillStyle = `rgb(${riceR},${riceG},${riceB})`;
+            for (let i = 0; i < 16; i++) {
+                const rx = inX + 14 * scale + (i * 8.4) * scale;
+                const ry = inY + inH - 13 * scale + Math.sin(i * 2.1) * 4 * scale;
+                ctx.beginPath();
+                ctx.ellipse(rx, ry, 5.2 * scale, 3 * scale, (i % 3 - 1) * 0.35, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 내부 수증기 기체 분자 (온도 제곱근 비례 속도)
+            const speedFactor = Math.sqrt(state.T / 300) * 1.4;
+            const molColor = tempToColor(state.T);
+            ctx.fillStyle = molColor;
+            gasParticles.forEach(p => {
+                p.x += p.vx * dt * 0.72 * speedFactor;
+                p.y += p.vy * dt * 0.72 * speedFactor;
+                if (p.x < 0) { p.x = 0; p.vx *= -1; }
+                if (p.x > 1) { p.x = 1; p.vx *= -1; }
+                if (p.y < 0) { p.y = 0; p.vy *= -1; }
+                if (p.y > 1) { p.y = 1; p.vy *= -1; }
+
+                const px = inX + 6 * scale + p.x * (inW - 12 * scale);
+                const py = inY + 6 * scale + p.y * (waterTop - inY - 12 * scale);
+                ctx.beginPath();
+                ctx.arc(px, py, p.r * 1.15 * scale, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.restore();
+
+            // 밀폐 압력솥 뚜껑 + 고무 패킹 + 흔들리는 압력 추
+            ctx.fillStyle = '#0ea5e9';
+            ctx.fillRect(potX - 2 * scale, potY - 3 * scale, potW + 4 * scale, 5 * scale); // 고무 패킹
+            const lidGrad = ctx.createLinearGradient(potX - 10 * scale, 0, potX + potW + 10 * scale, 0);
+            lidGrad.addColorStop(0, '#334155');
+            lidGrad.addColorStop(0.4, '#e2e8f0');
+            lidGrad.addColorStop(1, '#334155');
+            ctx.fillStyle = lidGrad;
+            ctx.beginPath();
+            ctx.roundRect(potX - 10 * scale, potY - 22 * scale, potW + 20 * scale, 21 * scale, [14 * scale, 14 * scale, 4 * scale, 4 * scale]);
+            ctx.fill();
+
+            // 압력 추 (온도 상승 시 칙칙거리며 미세하게 들썩임)
+            const rattle = progress > 0.85 ? Math.abs(Math.sin(now * 26)) * 5 * scale : 0;
+            ctx.fillStyle = '#f59e0b';
+            ctx.strokeStyle = '#92400e';
+            ctx.lineWidth = 1.5 * scale;
+            ctx.beginPath();
+            ctx.roundRect(cx - 11 * scale, potY - 40 * scale - rattle, 22 * scale, 19 * scale, 4 * scale);
+            ctx.fill();
+            ctx.stroke();
+
+            // 완료 직전 압력 추에서 뿜어지는 작은 수증기 김
+            if (progress > 0.88) {
+                for (let s = 0; s < 6; s++) {
+                    const age = (now * 2.2 + s * 0.16) % 1;
+                    const sx = cx + Math.sin(age * 9 + s) * 14 * scale;
+                    const sy = potY - 44 * scale - age * 46 * scale;
+                    ctx.fillStyle = `rgba(241, 245, 249, ${(1 - age) * 0.45})`;
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, (5 + age * 14) * scale, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // 우측 상단 아날로그 압력계
+            const gx = cx + 62 * scale;
+            const gy = potY - 58 * scale;
+            const gr = 28 * scale;
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 3 * scale;
+            ctx.beginPath();
+            ctx.arc(gx, gy, gr, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 게이지 눈금 호
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 3 * scale;
+            ctx.beginPath();
+            ctx.arc(gx, gy, gr - 6 * scale, Math.PI * 0.75, Math.PI * 2.25);
+            ctx.stroke();
+            ctx.strokeStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.arc(gx, gy, gr - 6 * scale, Math.PI * 1.85, Math.PI * 2.25);
+            ctx.stroke();
+
+            // 바늘 각도 (100~140 kPa 매핑)
+            const pRatio = Math.max(0, Math.min(1, (state.P - 95) / 42));
+            const needleAng = Math.PI * 0.8 + pRatio * Math.PI * 1.4;
+            ctx.strokeStyle = '#f87171';
+            ctx.lineWidth = 2.2 * scale;
+            ctx.beginPath();
+            ctx.moveTo(gx, gy);
+            ctx.lineTo(gx + Math.cos(needleAng) * (gr - 8 * scale), gy + Math.sin(needleAng) * (gr - 8 * scale));
+            ctx.stroke();
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath();
+            ctx.arc(gx, gy, 3 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = `bold ${8.5 * scale}px Pretendard`;
+            ctx.textAlign = 'center';
+            ctx.fillText(`${state.P.toFixed(0)}`, gx, gy + 13 * scale);
+            ctx.fillText('kPa', gx, gy + 21 * scale);
+
+            // 상단 부피 고정 배지 및 실시간 끓는점 표시
+            drawPillLabel(ctx, '부피 고정 (V = 10.0 L, W = 0)', 14, 22, 'rgba(15,23,42,0.88)', '#fbbf24', 'rgba(251,191,36,0.45)', 'left', `bold ${10.5 * scale}px Pretendard`);
+            const boilTxt = progress > 0.85 ? '조리 완료! 고온 취사 (120℃)' : `내부 온도 ${(state.T - 273).toFixed(0)}℃ (압력 상승 중)`;
+            drawPillLabel(ctx, boilTxt, cx, h - 18, 'rgba(15,23,42,0.85)', progress > 0.85 ? '#fde047' : '#e2e8f0', 'rgba(148,163,184,0.3)', 'center', `bold ${10.5 * scale}px Pretendard`);
+        }
+
+        // =========================================================================
+        // 2. 탄산음료 뚜껑 개봉 시뮬레이션 씬 (단열 팽창)
+        // =========================================================================
+        function renderSodaScene(dt, progress) {
+            const { w, h } = realSize;
+            const ctx = realCtx;
+            ctx.clearRect(0, 0, w, h);
+
+            // 배경 그라데이션
+            const bg = ctx.createLinearGradient(0, 0, 0, h);
+            bg.addColorStop(0, '#082f49');
+            bg.addColorStop(0.55, '#0f172a');
+            bg.addColorStop(1, '#020617');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, w, h);
+
+            const scale = Math.min(w, h) / 380;
+            const cx = w / 2;
+            const baseY = h * 0.86;
+            const now = performance.now() * 0.001;
+
+            // 테이블 바닥
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(0, baseY, w, h - baseY);
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(0, baseY, w, 2 * scale);
+
+            // 탄산음료 병 외곽 패스 생성 함수
+            const defineBottle = () => {
+                ctx.beginPath();
+                ctx.moveTo(cx - 24 * scale, baseY - 216 * scale);
+                ctx.lineTo(cx + 24 * scale, baseY - 216 * scale);
+                ctx.lineTo(cx + 26 * scale, baseY - 178 * scale);
+                ctx.bezierCurveTo(cx + 28 * scale, baseY - 150 * scale, cx + 62 * scale, baseY - 138 * scale, cx + 62 * scale, baseY - 98 * scale);
+                ctx.lineTo(cx + 62 * scale, baseY - 10 * scale);
+                ctx.quadraticCurveTo(cx + 62 * scale, baseY, cx + 48 * scale, baseY);
+                ctx.lineTo(cx - 48 * scale, baseY);
+                ctx.quadraticCurveTo(cx - 62 * scale, baseY, cx - 62 * scale, baseY - 10 * scale);
+                ctx.lineTo(cx - 62 * scale, baseY - 98 * scale);
+                ctx.bezierCurveTo(cx - 62 * scale, baseY - 138 * scale, cx - 28 * scale, baseY - 150 * scale, cx - 26 * scale, baseY - 178 * scale);
+                ctx.closePath();
+            };
+
+            // 내부 차가운 기체 & 탄산음료 렌더링 (클리핑)
+            ctx.save();
+            defineBottle();
+            ctx.fillStyle = '#0c192c';
+            ctx.fill();
+            ctx.clip();
+
+            // 상단 기체 온도 색상 (시원한 파랑 -> 극냉 아이스 블루)
+            const gasGrad = ctx.createLinearGradient(0, baseY - 216 * scale, 0, baseY - 120 * scale);
+            const coolAlpha = 0.25 + progress * 0.45;
+            gasGrad.addColorStop(0, `rgba(125, 211, 252, ${coolAlpha})`);
+            gasGrad.addColorStop(1, `rgba(56, 189, 248, 0.12)`);
+            ctx.fillStyle = gasGrad;
+            ctx.fillRect(cx - 64 * scale, baseY - 220 * scale, 128 * scale, 110 * scale);
+
+            // 콜라 액체
+            const liqTop = baseY - 126 * scale;
+            const liqGrad = ctx.createLinearGradient(cx - 62 * scale, liqTop, cx + 62 * scale, baseY);
+            liqGrad.addColorStop(0, '#451a03');
+            liqGrad.addColorStop(0.5, '#78350f');
+            liqGrad.addColorStop(1, '#290d02');
+            ctx.fillStyle = liqGrad;
+            ctx.fillRect(cx - 64 * scale, liqTop, 128 * scale, 130 * scale);
+
+            // 수면 거품 띠 (개봉 시 거품 격렬히 증가)
+            const foamH = (6 + progress * 14) * scale;
+            ctx.fillStyle = `rgba(254, 243, 199, ${0.4 + progress * 0.4})`;
+            ctx.fillRect(cx - 64 * scale, liqTop - foamH * 0.5, 128 * scale, foamH);
+
+            // 올라오는 탄산 기포
+            const bubbleSpeed = 24 + progress * 90;
+            ctx.fillStyle = 'rgba(254, 215, 170, 0.72)';
+            for (let i = 0; i < 24; i++) {
+                const bx = cx - 48 * scale + ((i * 19.7) % 96) * scale;
+                const by = baseY - 8 * scale - ((now * bubbleSpeed + i * 29) % 118) * scale;
+                ctx.beginPath();
+                ctx.arc(bx, by, (1.5 + (i % 3) * 0.8) * scale, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 라벨
+            ctx.fillStyle = 'rgba(220, 38, 38, 0.88)';
+            ctx.fillRect(cx - 64 * scale, baseY - 92 * scale, 128 * scale, 40 * scale);
+            ctx.fillStyle = '#fef2f2';
+            ctx.font = `800 ${13 * scale}px Pretendard`;
+            ctx.textAlign = 'center';
+            ctx.fillText('SPARKLING', cx, baseY - 73 * scale);
+            ctx.font = `600 ${8.5 * scale}px Pretendard`;
+            ctx.fillStyle = '#fecaca';
+            ctx.fillText(`냉장 탄산 (초기 ${state.sodaPStart} kPa)`, cx, baseY - 59 * scale);
+
+            // 병목 내부 CO2 기체 분자 (온도 하강에 따라 느려짐)
+            const speedFactor = Math.sqrt(state.T / 278) * 1.1;
+            ctx.fillStyle = '#bae6fd';
+            gasParticles.slice(0, 18).forEach(p => {
+                p.x += p.vx * dt * 0.7 * speedFactor;
+                p.y += p.vy * dt * 0.7 * speedFactor;
+                if (p.x < 0 || p.x > 1) p.vx *= -1;
+                if (p.y < 0 || p.y > 1) p.vy *= -1;
+                const gx = cx - 22 * scale + p.x * 44 * scale;
+                const gy = baseY - 210 * scale + p.y * 74 * scale - progress * 22 * scale;
+                ctx.beginPath();
+                ctx.arc(gx, gy, 2.2 * scale, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            ctx.restore();
+
+            // 유리병 외곽선 & 반사광 하이라이트
+            defineBottle();
+            ctx.strokeStyle = 'rgba(186, 230, 253, 0.78)';
+            ctx.lineWidth = 2.6 * scale;
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+            ctx.lineWidth = 5 * scale;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(cx - 46 * scale, baseY - 16 * scale);
+            ctx.lineTo(cx - 46 * scale, baseY - 98 * scale);
+            ctx.stroke();
+
+            // 순간 개봉 충격파(압력 링)
+            if (progress > 0.04 && progress < 0.55) {
+                const shockT = (progress - 0.04) / 0.51;
+                ctx.strokeStyle = `rgba(125, 211, 252, ${(1 - shockT) * 0.7})`;
+                ctx.lineWidth = 2.5 * scale;
+                ctx.beginPath();
+                ctx.ellipse(cx, baseY - 224 * scale, (26 + shockT * 72) * scale, (8 + shockT * 20) * scale, 0, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // 응결 안개(흰 김) 파티클: 압력이 높을수록 더 풍성하고 넓게 형성
+            const pressureIntensity = (state.sodaPStart - 120) / 230;
+            if (progress > 0.05) {
+                const fogDensity = Math.min(1, Math.sin(Math.min(1, progress) * Math.PI * 0.92) * (0.75 + pressureIntensity * 0.45));
+                mistParticles.forEach((m, idx) => {
+                    const seed = idx * 1.73;
+                    const age = (now * 0.85 + idx * 0.09) % 1;
+                    const spread = 24 + age * (78 + pressureIntensity * 45);
+                    const mx = cx + Math.sin(seed * 3.1 + age * 2.5) * spread * scale;
+                    const my = baseY - 220 * scale - age * (92 + progress * 48) * scale;
+                    const mr = (8 + age * 24) * scale * (0.75 + pressureIntensity * 0.35);
+                    const alpha = fogDensity * (1 - age) * 0.38;
+                    ctx.fillStyle = `rgba(241, 245, 249, ${alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(mx, my, mr, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            }
+
+            // 병뚜껑 날아가기
+            const capLift = Math.pow(progress, 0.78) * 118 * scale;
+            const capDrift = progress * 56 * scale;
+            const capRot = progress * Math.PI * 2.8;
+            ctx.save();
+            ctx.translate(cx + capDrift, baseY - 222 * scale - capLift);
+            ctx.rotate(capRot);
+            ctx.fillStyle = '#ef4444';
+            ctx.strokeStyle = '#fca5a5';
+            ctx.lineWidth = 1.5 * scale;
+            ctx.beginPath();
+            ctx.roundRect(-27 * scale, -8 * scale, 54 * scale, 16 * scale, 4 * scale);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // 상단 및 상태 안내 라벨
+            drawPillLabel(ctx, '단열 팽창 (Q = 0, W > 0)', 14, 22, 'rgba(15,23,42,0.88)', '#38bdf8', 'rgba(56,189,248,0.45)', 'left', `bold ${10.5 * scale}px Pretendard`);
+
+            const statusStr = progress > 0.12
+                ? `단열 냉각 ${(state.T - 273).toFixed(0)}℃! 수증기 응결 → 흰 김 생성`
+                : `개봉 대기 중 (${state.sodaPStart} kPa, 5℃)`;
+            drawPillLabel(ctx, statusStr, cx, h - 18, 'rgba(15,23,42,0.88)', progress > 0.12 ? '#bae6fd' : '#e2e8f0', 'rgba(148,163,184,0.3)', 'center', `bold ${10.2 * scale}px Pretendard`);
+        }
+
+        // =========================================================================
+        // 3. 구름 생성과 상승 기류 시뮬레이션 씬 (단열 팽창)
+        // =========================================================================
+        function renderCloudScene(dt, progress) {
+            const { w, h } = realSize;
+            const ctx = realCtx;
+            ctx.clearRect(0, 0, w, h);
+
+            const scale = Math.min(w, h) / 380;
+            const now = performance.now() * 0.001;
+
+            // 고도별 하늘 그라데이션 (지표 하늘색 -> 상공 깊은 남색)
+            const sky = ctx.createLinearGradient(0, 0, 0, h);
+            sky.addColorStop(0, '#09152b');
+            sky.addColorStop(0.55, '#172e54');
+            sky.addColorStop(1, '#1e4b8a');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, w, h);
+
+            // 태양 & 은은한 빛무리 (우측 상단)
+            const sunX = w - 48 * scale;
+            const sunY = 46 * scale;
+            const sunGlow = ctx.createRadialGradient(sunX, sunY, 6 * scale, sunX, sunY, 52 * scale);
+            sunGlow.addColorStop(0, 'rgba(253, 224, 71, 0.95)');
+            sunGlow.addColorStop(0.35, 'rgba(251, 191, 36, 0.35)');
+            sunGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            ctx.fillStyle = sunGlow;
+            ctx.beginPath();
+            ctx.arc(sunX, sunY, 52 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            const groundY = h - 34 * scale;
+            const topY = 48 * scale;
+            const altToY = (alt) => groundY - (alt / state.cloud.altMax) * (groundY - topY);
+
+            // 고도 눈금선 (0m ~ 3000m)
+            ctx.font = `${9.5 * scale}px Pretendard`;
+            ctx.textAlign = 'left';
+            for (let alt = 500; alt <= 3000; alt += 500) {
+                const y = altToY(alt);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(42 * scale, y);
+                ctx.lineTo(w - 10 * scale, y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText(`${alt}m`, 8 * scale, y + 3 * scale);
+            }
+
+            // 상승 응결 고도(LCL = 1300m, 12°C) 점선 기준선
+            const lclY = altToY(state.cloud.altDew);
+            ctx.save();
+            ctx.strokeStyle = 'rgba(186, 230, 253, 0.72)';
+            ctx.lineWidth = 1.6 * scale;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.moveTo(42 * scale, lclY);
+            ctx.lineTo(w - 10 * scale, lclY);
+            ctx.stroke();
+            ctx.restore();
+            drawPillLabel(ctx, '상승 응결 고도 (1300m · 이슬점 12℃)', w - 12, lclY - 12 * scale, 'rgba(14,116,144,0.85)', '#e0f2fe', 'rgba(125,211,252,0.5)', 'right', `bold ${9 * scale}px Pretendard`);
+
+            // 배경 산맥 실루엣
+            ctx.fillStyle = '#0f2942';
+            ctx.beginPath();
+            ctx.moveTo(0, groundY);
+            ctx.lineTo(50 * scale, groundY - 30 * scale);
+            ctx.lineTo(120 * scale, groundY - 10 * scale);
+            ctx.lineTo(220 * scale, groundY - 40 * scale);
+            ctx.lineTo(w, groundY - 12 * scale);
+            ctx.lineTo(w, groundY);
+            ctx.closePath();
+            ctx.fill();
+
+            // 지표면 초록 언덕
+            ctx.fillStyle = '#15803d';
+            ctx.fillRect(0, groundY, w, h - groundY);
+            ctx.fillStyle = '#22c55e';
+            ctx.fillRect(0, groundY, w, 4 * scale);
+
+            // 지면에서 올라오는 상승 기류 물결 화살표
+            const cx = w * 0.5;
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+            ctx.lineWidth = 2 * scale;
+            for (const ox of [-26, 0, 26]) {
+                ctx.beginPath();
+                const startY = groundY - 6 * scale - ((now * 28) % 24) * scale;
+                for (let s = 0; s < 4; s++) {
+                    const yy = startY - s * 10 * scale;
+                    const xx = cx + ox * scale + Math.sin(yy * 0.1 + now * 3) * 4 * scale;
+                    if (s === 0) ctx.moveTo(xx, yy);
+                    else ctx.lineTo(xx, yy);
+                }
+                ctx.stroke();
+            }
+
+            // 상승 공기 덩어리 (부피가 커지며 이슬점 이상에서 구름으로 응결!)
+            const curAlt = progress * state.cloud.altMax;
+            const parcelY = altToY(curAlt) - 18 * scale * (1 - progress);
+            // 부피의 세제곱근에 비례하도록 반지름을 물리적으로 스케일링
+            const parcelR = 24 * scale * Math.pow(state.V / state.cloud.V0, 1.35);
+            const isCloud = curAlt >= state.cloud.altDew;
+            const cloudBlend = isCloud ? Math.min(1, (curAlt - state.cloud.altDew) / 400) : 0;
+
+            // 공기 덩어리 경계 (점선/실선)
+            ctx.save();
+            ctx.fillStyle = isCloud
+                ? `rgba(241, 245, 249, ${0.22 + cloudBlend * 0.15})`
+                : 'rgba(56, 189, 248, 0.22)';
+            ctx.strokeStyle = isCloud ? '#e2e8f0' : '#38bdf8';
+            ctx.lineWidth = 2 * scale;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.arc(cx, parcelY, parcelR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // 내부 분자 운동 (상승하며 냉각 -> 운동 둔화)
+            const speedFactor = Math.sqrt(state.T / 298) * 1.1;
+            ctx.fillStyle = tempToColor(state.T);
+            gasParticles.slice(0, 20).forEach((p, idx) => {
+                p.x += p.vx * dt * 0.55 * speedFactor;
+                p.y += p.vy * dt * 0.55 * speedFactor;
+                if (p.x < 0 || p.x > 1) p.vx *= -1;
+                if (p.y < 0 || p.y > 1) p.vy *= -1;
+                const ang = Math.atan2(p.y - 0.5, p.x - 0.5);
+                const rad = Math.min(0.85, Math.hypot(p.x - 0.5, p.y - 0.5) * 1.6) * parcelR;
+                ctx.beginPath();
+                ctx.arc(cx + Math.cos(ang + idx * 0.3) * rad, parcelY + Math.sin(ang + idx * 0.3) * rad, 2.2 * scale, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 이슬점 도달 후 뭉게구름 응결 그래픽
+            if (isCloud) {
+                ctx.save();
+                const puffs = [
+                    { dx: -0.52, dy: 0.16, r: 0.48 },
+                    { dx: 0.52, dy: 0.16, r: 0.46 },
+                    { dx: -0.25, dy: -0.22, r: 0.52 },
+                    { dx: 0.25, dy: -0.18, r: 0.50 },
+                    { dx: 0, dy: 0.08, r: 0.58 }
+                ];
+                ctx.shadowColor = 'rgba(226, 232, 240, 0.45)';
+                ctx.shadowBlur = 14 * scale;
+                puffs.forEach(pf => {
+                    ctx.fillStyle = `rgba(248, 250, 252, ${0.42 + cloudBlend * 0.54})`;
+                    ctx.beginPath();
+                    ctx.arc(cx + pf.dx * parcelR, parcelY + pf.dy * parcelR, pf.r * parcelR * (0.65 + cloudBlend * 0.45), 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                ctx.restore();
+            }
+
+            // 공기 덩어리 온도/고도 라벨
+            ctx.textAlign = 'center';
+            ctx.fillStyle = isCloud && cloudBlend > 0.35 ? '#0f172a' : '#f8fafc';
+            ctx.font = `bold ${10.5 * scale}px Pretendard`;
+            ctx.fillText(`${(state.T - 273).toFixed(1)}℃`, cx, parcelY - 3 * scale);
+            ctx.font = `bold ${9 * scale}px Pretendard`;
+            ctx.fillText(isCloud ? '구름 응결!' : `V=${state.V.toFixed(1)}L`, cx, parcelY + 10 * scale);
+
+            drawPillLabel(ctx, `고도 ${curAlt.toFixed(0)} m · 기압 ${state.P.toFixed(0)} kPa`, 14, 22, 'rgba(15,23,42,0.88)', '#38bdf8', 'rgba(56,189,248,0.4)', 'left', `bold ${10.2 * scale}px Pretendard`);
+        }
+
+        // =========================================================================
+        // 4. 높새바람(푄 현상) 시뮬레이션 씬 (2단계: 팽창 → 정상 정지 → 압축)
+        // =========================================================================
+        function renderFoehnScene(dt, progress) {
+            const { w, h } = realSize;
+            const ctx = realCtx;
+            ctx.clearRect(0, 0, w, h);
+
+            const scale = Math.min(w, h) / 380;
+            const now = performance.now() * 0.001;
+            const baseY = h - 42 * scale;
+            const peakX = w * 0.5;
+            const peakY = 86 * scale;
+
+            // 동/서 대비 하늘 (동쪽 습윤 블루 -> 서쪽 건조한 주황기)
+            const sky = ctx.createLinearGradient(0, 0, w, 0);
+            sky.addColorStop(0, '#0c2d48');
+            sky.addColorStop(0.5, '#1e293b');
+            sky.addColorStop(1, '#3b1d12');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, w, h);
+
+            // 동해 바다 (파도 물결)
+            ctx.fillStyle = '#0369a1';
+            ctx.fillRect(0, baseY, 72 * scale, h - baseY);
+            ctx.strokeStyle = '#7dd3fc';
+            ctx.lineWidth = 2 * scale;
+            ctx.beginPath();
+            for (let x = 0; x <= 72 * scale; x += 6 * scale) {
+                const wy = baseY + Math.sin(now * 4 + x * 0.14) * 2.5 * scale;
+                if (x === 0) ctx.moveTo(x, wy);
+                else ctx.lineTo(x, wy);
+            }
+            ctx.stroke();
+
+            // 영서 지방 건조 들판
+            const westGrad = ctx.createLinearGradient(w - 90 * scale, baseY, w, h);
+            westGrad.addColorStop(0, '#78350f');
+            westGrad.addColorStop(1, '#451a03');
+            ctx.fillStyle = westGrad;
+            ctx.fillRect(72 * scale, baseY, w - 72 * scale, h - baseY);
+
+            // 태백산맥 양지/음지 입체 능선
+            // 동쪽 사면
+            ctx.fillStyle = '#1e3a2f';
+            ctx.beginPath();
+            ctx.moveTo(64 * scale, baseY + 2 * scale);
+            ctx.quadraticCurveTo(132 * scale, baseY - 68 * scale, peakX, peakY);
+            ctx.lineTo(peakX, baseY + 2 * scale);
+            ctx.closePath();
+            ctx.fill();
+
+            // 서쪽 사면
+            ctx.fillStyle = '#473026';
+            ctx.beginPath();
+            ctx.moveTo(peakX, peakY);
+            ctx.quadraticCurveTo(w - 122 * scale, baseY - 64 * scale, w - 50 * scale, baseY + 2 * scale);
+            ctx.lineTo(peakX, baseY + 2 * scale);
+            ctx.closePath();
+            ctx.fill();
+
+            // 산 능선 하이라이트
+            ctx.strokeStyle = 'rgba(226, 232, 240, 0.25)';
+            ctx.lineWidth = 2 * scale;
+            ctx.beginPath();
+            ctx.moveTo(64 * scale, baseY + 2 * scale);
+            ctx.quadraticCurveTo(132 * scale, baseY - 68 * scale, peakX, peakY);
+            ctx.quadraticCurveTo(w - 122 * scale, baseY - 64 * scale, w - 50 * scale, baseY + 2 * scale);
+            ctx.stroke();
+
+            // 정상 깃발 표시 (1700m)
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1.5 * scale;
+            ctx.beginPath();
+            ctx.moveTo(peakX, peakY);
+            ctx.lineTo(peakX, peakY - 18 * scale);
+            ctx.stroke();
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.moveTo(peakX, peakY - 18 * scale);
+            ctx.lineTo(peakX + 12 * scale, peakY - 14 * scale);
+            ctx.lineTo(peakX, peakY - 10 * scale);
+            ctx.closePath();
+            ctx.fill();
+
+            // 공기 덩어리 이동 경로 계산 (이차 베지어 근사)
+            const foehn = getFoehnStates();
+            let px, py, isDescending = false;
+            if (progress <= 0.5) {
+                const t = progress / 0.5;
+                px = 42 * scale + t * (peakX - 42 * scale);
+                py = (baseY - 26 * scale) - Math.pow(t, 0.92) * (baseY - peakY - 6 * scale);
+            } else {
+                const t = (progress - 0.5) / 0.5;
+                px = peakX + t * (w - 42 * scale - peakX);
+                py = (peakY - 20 * scale) + Math.pow(t, 1.08) * (baseY - peakY - 6 * scale);
+                isDescending = true;
+            }
+
+            // 부피에 따른 공기 덩어리 반지름 (팽창 시 커지고, 압축 시 작아짐)
+            const rBase = 21 * scale * Math.pow(state.V / state.foehn.V0, 1.5);
+
+            // 동쪽 사면 상승 중 구름 & 비 애니메이션
+            if (progress > 0.14 && progress < 0.52) {
+                // 비 내리기
+                ctx.strokeStyle = 'rgba(125, 211, 252, 0.78)';
+                ctx.lineWidth = 1.5 * scale;
+                rainDrops.forEach(drop => {
+                    const phase = (now * 2.1 + drop.phase) % 1;
+                    const rx = px + drop.offsetX * scale;
+                    const ry = py + 12 * scale + phase * 62 * scale;
+                    if (ry < baseY - 2 * scale) {
+                        ctx.beginPath();
+                        ctx.moveTo(rx, ry);
+                        ctx.lineTo(rx - 4 * scale, ry + drop.len * scale);
+                        ctx.stroke();
+                    }
+                });
+            }
+
+            // 서쪽 사면 고온 건조 바람결 라인
+            if (isDescending) {
+                ctx.strokeStyle = 'rgba(251, 146, 60, 0.55)';
+                ctx.lineWidth = 2 * scale;
+                for (let k = -1; k <= 1; k++) {
+                    const dashOffset = (now * 60) % 24;
+                    ctx.beginPath();
+                    ctx.moveTo(px - 22 * scale - dashOffset * 0.4, py + k * 10 * scale - 12 * scale);
+                    ctx.lineTo(px + 2 * scale, py + k * 10 * scale);
+                    ctx.stroke();
+                }
+            }
+
+            // 공기 덩어리 본체
+            const pColor = isDescending ? 'rgba(239, 68, 68, 0.85)' : 'rgba(14, 165, 233, 0.82)';
+            const pBorder = isDescending ? '#fca5a5' : '#bae6fd';
+            ctx.save();
+            ctx.fillStyle = pColor;
+            ctx.strokeStyle = pBorder;
+            ctx.lineWidth = 2.2 * scale;
+            ctx.beginPath();
+            ctx.arc(px, py, rBase, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 1구간 구름 모자 장식
+            if (progress > 0.16 && progress <= 0.52) {
+                ctx.fillStyle = 'rgba(241, 245, 249, 0.78)';
+                ctx.beginPath();
+                ctx.arc(px - rBase * 0.4, py - rBase * 0.55, rBase * 0.48, 0, Math.PI * 2);
+                ctx.arc(px + rBase * 0.35, py - rBase * 0.5, rBase * 0.44, 0, Math.PI * 2);
+                ctx.arc(px, py - rBase * 0.68, rBase * 0.55, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `bold ${10 * scale}px Pretendard`;
+            ctx.textAlign = 'center';
+            ctx.fillText(`${(state.T - 273).toFixed(1)}℃`, px, py + 3 * scale);
+            ctx.restore();
+
+            // 지형 하단 라벨
+            ctx.font = `bold ${10 * scale}px Pretendard`;
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#7dd3fc';
+            ctx.fillText('동해 (습한 20℃)', 8 * scale, h - 18 * scale);
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#fcd34d';
+            ctx.fillText(`태백산맥 정상 (10℃)`, peakX, h - 18 * scale);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#fdba74';
+            ctx.fillText(`영서 (${(foehn.T_west - 273).toFixed(1)}℃)`, w - 8 * scale, h - 18 * scale);
+
+            // 상단 단계 안내 배지
+            if (Math.abs(progress - 0.5) < 0.015) {
+                drawPillLabel(ctx, '산 정상 도착! 2단계 버튼을 눌러 하강하세요', w / 2, 24, 'rgba(180,83,9,0.92)', '#fef3c7', '#fbbf24', 'center', `bold ${10.5 * scale}px Pretendard`);
+            } else {
+                const msg = isDescending ? '2구간: 단열 압축 (고온 건조 상승 중)' : '1구간: 단열 팽창 (냉각 · 비 내림)';
+                drawPillLabel(ctx, msg, 14, 22, 'rgba(15,23,42,0.88)', isDescending ? '#fb923c' : '#38bdf8', isDescending ? 'rgba(251,146,60,0.45)' : 'rgba(56,189,248,0.45)', 'left', `bold ${10.2 * scale}px Pretendard`);
+            }
+        }
+
+        // =========================================================================
+        // 5. 불꽃 점화기 시뮬레이션 씬 (단열 압축 vs 열 손실 압축)
+        // =========================================================================
+        function renderIgniterScene(dt, progress) {
+            const { w, h } = realSize;
+            const ctx = realCtx;
+            ctx.clearRect(0, 0, w, h);
+
+            const scale = Math.min(w, h) / 380;
+            const cx = w / 2;
+            const now = performance.now() * 0.001;
+
+            const topY = 58 * scale;
+            const cylW = 94 * scale;
+            const cylH = 248 * scale;
+            const bottomY = topY + cylH;
+
+            // 배경 (발화 시 붉은빛 반사)
+            const ignited = state.T >= state.igniter.T_ignite;
+            const bg = ctx.createRadialGradient(cx, bottomY - 20 * scale, 10 * scale, cx, bottomY - 20 * scale, 260 * scale);
+            if (ignited) {
+                bg.addColorStop(0, 'rgba(234, 88, 12, 0.35)');
+                bg.addColorStop(0.5, '#0f172a');
+                bg.addColorStop(1, '#020617');
+            } else {
+                bg.addColorStop(0, '#1e293b');
+                bg.addColorStop(1, '#020617');
+            }
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, w, h);
+
+            // 아크릴 실린더 내부 공간
+            ctx.fillStyle = '#090f1d';
+            ctx.fillRect(cx - cylW / 2, topY, cylW, cylH);
+
+            // 피스톤 위치 (압축비 12L -> 2L 비례)
+            const Vratio = (state.igniter.V0 - state.V) / (state.igniter.V0 - state.igniter.V1);
+            const pistonH = 24 * scale;
+            const maxStroke = cylH - pistonH - 34 * scale;
+            const pistonY = topY + 6 * scale + Vratio * maxStroke;
+
+            // 압축 공간 내부 기체 온도 발광색
+            const heatAlpha = Math.max(0.08, Math.min(0.45, (state.T - 293) / 550));
+            ctx.fillStyle = state.igniterMode === 'rapid'
+                ? `rgba(249, 115, 22, ${heatAlpha})`
+                : `rgba(56, 189, 248, ${0.14 + progress * 0.1})`;
+            ctx.fillRect(cx - cylW / 2 + 2, pistonY + pistonH, cylW - 4, bottomY - (pistonY + pistonH));
+
+            // 기체 분자 운동 (온도 제곱근에 정확히 비례하는 속도!)
+            const minGasY = pistonY + pistonH + 5 * scale;
+            const maxGasY = bottomY - 14 * scale;
+            const gasSpanH = Math.max(8 * scale, maxGasY - minGasY);
+            const speedFactor = Math.sqrt(state.T / 293) * 1.45;
+            ctx.fillStyle = tempToColor(state.T);
+
+            gasParticles.forEach(p => {
+                p.x += p.vx * dt * 0.85 * speedFactor;
+                p.y += p.vy * dt * 0.85 * speedFactor;
+                if (p.x < 0) { p.x = 0; p.vx *= -1; }
+                if (p.x > 1) { p.x = 1; p.vx *= -1; }
+                if (p.y < 0) { p.y = 0; p.vy *= -1; }
+                if (p.y > 1) { p.y = 1; p.vy *= -1; }
+
+                const gx = cx - cylW / 2 + 8 * scale + p.x * (cylW - 16 * scale);
+                const gy = minGasY + p.y * gasSpanH;
+                ctx.beginPath();
+                ctx.arc(gx, gy, p.r * 1.05 * scale, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 솜 뭉치 (하단)
+            const cottonBaseY = bottomY - 10 * scale;
+            const cottonPuffs = [
+                { dx: -16, dy: 0, r: 10 },
+                { dx: 16, dy: 0, r: 10 },
+                { dx: -7, dy: -4, r: 11 },
+                { dx: 8, dy: -4, r: 10 },
+                { dx: 0, dy: -1, r: 12 }
+            ];
+            cottonPuffs.forEach(cf => {
+                ctx.fillStyle = ignited ? '#fb923c' : '#f1f5f9';
+                ctx.beginPath();
+                ctx.arc(cx + cf.dx * scale, cottonBaseY + cf.dy * scale, cf.r * scale, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 발화 성공 시 화려한 불꽃 및 섬광 파티클!
+            if (ignited) {
+                const flash = ctx.createRadialGradient(cx, cottonBaseY - 4 * scale, 2, cx, cottonBaseY - 4 * scale, 48 * scale);
+                flash.addColorStop(0, 'rgba(255, 255, 224, 0.95)');
+                flash.addColorStop(0.4, 'rgba(251, 146, 60, 0.65)');
+                flash.addColorStop(1, 'rgba(239, 68, 68, 0)');
+                ctx.fillStyle = flash;
+                ctx.beginPath();
+                ctx.arc(cx, cottonBaseY - 4 * scale, 48 * scale, 0, Math.PI * 2);
+                ctx.fill();
+
+                sparkParticles.forEach(sp => {
+                    const age = (now * sp.speed * 1.4 + sp.phase) % 1;
+                    const sx = cx + Math.cos(sp.angle) * age * 36 * scale;
+                    const sy = cottonBaseY - 4 * scale - age * 26 * scale + Math.sin(sp.angle) * age * 10 * scale;
+                    ctx.fillStyle = age < 0.4 ? '#fef08a' : (age < 0.75 ? '#f97316' : '#ef4444');
+                    ctx.globalAlpha = 1 - age;
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, sp.size * (1 - age * 0.5) * scale, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                ctx.globalAlpha = 1;
+            }
+
+            // 천천히 압축 모드일 때 실린더 외벽으로 열이 방출되는 파란 파동 (Q < 0)
+            if (state.igniterMode === 'slow' && progress > 0.08) {
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.8)';
+                ctx.fillStyle = 'rgba(56, 189, 248, 0.8)';
+                ctx.lineWidth = 2 * scale;
+                const shift = (now * 24) % 18;
+                for (const side of [-1, 1]) {
+                    for (let r = 0; r < 3; r++) {
+                        const wy = pistonY + pistonH + 14 * scale + r * 30 * scale;
+                        if (wy < bottomY - 6 * scale) {
+                            const xStart = cx + side * (cylW / 2 + 6 * scale + shift * scale * 0.6);
+                            ctx.beginPath();
+                            ctx.moveTo(xStart, wy);
+                            ctx.quadraticCurveTo(xStart + side * 8 * scale, wy - 5 * scale, xStart + side * 16 * scale, wy);
+                            ctx.stroke();
+                            // 화살촉
+                            ctx.beginPath();
+                            ctx.moveTo(xStart + side * 20 * scale, wy);
+                            ctx.lineTo(xStart + side * 14 * scale, wy - 4 * scale);
+                            ctx.lineTo(xStart + side * 14 * scale, wy + 4 * scale);
+                            ctx.closePath();
+                            ctx.fill();
+                        }
+                    }
+                }
+                ctx.font = `bold ${10 * scale}px Pretendard`;
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillText('열 방출 (Q < 0)', cx + cylW / 2 + 26 * scale, pistonY + pistonH + 34 * scale);
+            }
+
+            // 피스톤 봉 & 손잡이 & 고무 O-링 헤드
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(cx - 7 * scale, 16 * scale, 14 * scale, Math.max(0, pistonY - 16 * scale));
+            ctx.fillStyle = '#e2e8f0';
+            ctx.beginPath();
+            ctx.roundRect(cx - 38 * scale, 14 * scale, 76 * scale, 16 * scale, 6 * scale);
+            ctx.fill();
+
+            // 빠른 압축 시 내려치는 힘 화살표 (-W)
+            if (state.igniterMode === 'rapid' && progress > 0.02 && progress < 0.98) {
+                ctx.fillStyle = '#f97316';
+                ctx.strokeStyle = '#f97316';
+                ctx.lineWidth = 3 * scale;
+                const ax = cx + 52 * scale;
+                ctx.beginPath();
+                ctx.moveTo(ax, 28 * scale);
+                ctx.lineTo(ax, pistonY + 12 * scale);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(ax, pistonY + 20 * scale);
+                ctx.lineTo(ax - 6 * scale, pistonY + 10 * scale);
+                ctx.lineTo(ax + 6 * scale, pistonY + 10 * scale);
+                ctx.closePath();
+                ctx.fill();
+                ctx.font = `bold ${10 * scale}px Pretendard`;
+                ctx.textAlign = 'left';
+                ctx.fillText('빠른 압축(-W)', ax + 6 * scale, 48 * scale);
+            }
+
+            // 피스톤 헤드 (황동 + 이중 검정 O-링)
+            const pHeadGrad = ctx.createLinearGradient(cx - cylW / 2, 0, cx + cylW / 2, 0);
+            pHeadGrad.addColorStop(0, '#92400e');
+            pHeadGrad.addColorStop(0.5, '#fbbf24');
+            pHeadGrad.addColorStop(1, '#78350f');
+            ctx.fillStyle = pHeadGrad;
+            ctx.fillRect(cx - cylW / 2 + 2 * scale, pistonY, cylW - 4 * scale, pistonH);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(cx - cylW / 2 + 1 * scale, pistonY + 5 * scale, cylW - 2 * scale, 4 * scale);
+            ctx.fillRect(cx - cylW / 2 + 1 * scale, pistonY + pistonH - 9 * scale, cylW - 2 * scale, 4 * scale);
+
+            // 아크릴 투명 실린더 테두리 & 하단 금속 받침대
+            ctx.strokeStyle = 'rgba(203, 213, 225, 0.72)';
+            ctx.lineWidth = 3 * scale;
+            ctx.strokeRect(cx - cylW / 2, topY, cylW, cylH);
+            ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+            ctx.lineWidth = 4 * scale;
+            ctx.beginPath();
+            ctx.moveTo(cx - cylW / 2 + 10 * scale, topY + 8 * scale);
+            ctx.lineTo(cx - cylW / 2 + 10 * scale, bottomY - 8 * scale);
+            ctx.stroke();
+
+            ctx.fillStyle = '#334155';
+            ctx.beginPath();
+            ctx.roundRect(cx - cylW / 2 - 14 * scale, bottomY, cylW + 28 * scale, 16 * scale, 4 * scale);
+            ctx.fill();
+
+            // 상단 및 결과 배지
+            const modeText = state.igniterMode === 'rapid' ? '매우 빠르게 (단열 Q = 0)' : '천천히 (열 손실 Q < 0)';
+            drawPillLabel(ctx, modeText, 14, 22, 'rgba(15,23,42,0.88)', state.igniterMode === 'rapid' ? '#fb923c' : '#38bdf8', 'rgba(148,163,184,0.35)', 'left', `bold ${10 * scale}px Pretendard`);
+
+            if (ignited) {
+                drawPillLabel(ctx, `발화 성공! ${(state.T - 273).toFixed(0)}℃ (발화점 247℃ 돌파)`, cx, h - 22, 'rgba(154,52,18,0.92)', '#fef08a', '#f97316', 'center', `bold ${10.5 * scale}px Pretendard`);
+            } else if (state.igniterMode === 'slow' && progress > 0.75) {
+                drawPillLabel(ctx, `발화 실패! ${(state.T - 273).toFixed(0)}℃ (열 방출 Q < 0)`, cx, h - 22, 'rgba(12,74,110,0.92)', '#bae6fd', '#38bdf8', 'center', `bold ${10.5 * scale}px Pretendard`);
+            } else {
+                drawPillLabel(ctx, `현재 온도 ${(state.T - 273).toFixed(0)}℃ / 발화점 247℃`, cx, h - 22, 'rgba(15,23,42,0.85)', '#e2e8f0', 'rgba(148,163,184,0.3)', 'center', `bold ${10.2 * scale}px Pretendard`);
+            }
+        }
+
+        // =========================================================================
+        // 실시간 P-V 그래프 렌더러 (탭별 확대 축척, 등온선 겹침 방지, 방향 화살표)
+        // =========================================================================
+        function renderPVDiagram() {
+            const { w, h } = pvSize;
+            const ctx = pvCtx;
+            ctx.clearRect(0, 0, w, h);
+
+            // 배경 미세 그라데이션
+            const bg = ctx.createLinearGradient(0, 0, 0, h);
+            bg.addColorStop(0, '#070c17');
+            bg.addColorStop(1, '#0c1322');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, w, h);
+
+            const padL = 52, padR = 24, padT = 34, padB = 46;
+            const graphW = w - padL - padR;
+            const graphH = h - padT - padB;
+
+            // 탭별 맞춤형 가시성 축척 설정 (축 생략 여부 포함)
+            let cfg = { minP: 0, maxP: 160, stepP: 40, minV: 0, maxV: 16, stepV: 4, breakP: false, breakV: false };
+            if (state.currentTab === 'cooker') {
+                cfg = { minP: 0, maxP: 160, stepP: 40, minV: 0, maxV: 16, stepV: 4, breakP: false, breakV: false };
+            } else if (state.currentTab === 'soda') {
+                cfg = { minP: 0, maxP: 400, stepP: 100, minV: 0, maxV: 22, stepV: 5, breakP: false, breakV: false };
+            } else if (state.currentTab === 'cloud') {
+                cfg = { minP: 55, maxP: 115, stepP: 15, minV: 8.5, maxV: 14.5, stepV: 1.5, breakP: true, breakV: true };
+            } else if (state.currentTab === 'foehn') {
+                cfg = { minP: 70, maxP: 112, stepP: 10, minV: 8.8, maxV: 12.8, stepV: 1.0, breakP: true, breakV: true };
+            } else if (state.currentTab === 'igniter') {
+                cfg = { minP: 0, maxP: 1400, stepP: 350, minV: 0, maxV: 14, stepV: 3, breakP: false, breakV: false };
+            }
+
+            const toX = (V) => padL + ((V - cfg.minV) / (cfg.maxV - cfg.minV)) * graphW;
+            const toY = (P) => padT + graphH - ((P - cfg.minP) / (cfg.maxP - cfg.minP)) * graphH;
+
+            // 1) 격자선 & 눈금 숫자
+            ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.font = '10px Pretendard';
+
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            for (let p = cfg.minP; p <= cfg.maxP + 0.01; p += cfg.stepP) {
+                const y = toY(p);
+                ctx.beginPath();
+                ctx.moveTo(padL, y);
+                ctx.lineTo(w - padR, y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText(Number.isInteger(p) ? `${p}` : p.toFixed(0), padL - 8, y);
+            }
+
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            for (let v = cfg.minV; v <= cfg.maxV + 0.01; v += cfg.stepV) {
+                const x = toX(v);
+                ctx.beginPath();
+                ctx.moveTo(x, padT);
+                ctx.lineTo(x, h - padB);
+                ctx.stroke();
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText(Number.isInteger(v) ? `${v}` : v.toFixed(1), x, h - padB + 8);
+            }
+
+            // 2) 좌표축 (화살표 포함) + 축 생략(〰) 기호
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(padL, padT - 8);
+            ctx.lineTo(padL, h - padB);
+            ctx.lineTo(w - padR + 8, h - padB);
+            ctx.stroke();
+
+            // 화살촉
+            ctx.fillStyle = '#cbd5e1';
+            ctx.beginPath();
+            ctx.moveTo(padL, padT - 13);
+            ctx.lineTo(padL - 4, padT - 5);
+            ctx.lineTo(padL + 4, padT - 5);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(w - padR + 13, h - padB);
+            ctx.lineTo(w - padR + 5, h - padB - 4);
+            ctx.lineTo(w - padR + 5, h - padB + 4);
+            ctx.closePath();
+            ctx.fill();
+
+            // 확대 축척 시 원점 근처 생략 표시 (〰)
+            if (cfg.breakP || cfg.breakV) {
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 9px Pretendard';
+                ctx.textAlign = 'left';
+                ctx.fillText('확대 축척(원점 생략)', padL + 6, h - padB - 8);
+            }
+
+            // 축 제목
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = 'bold 11px Pretendard';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('P (kPa)', padL - 44, padT - 20);
+            ctx.textAlign = 'right';
+            ctx.fillText('V (L)', w - padR + 4, h - padB + 28);
+
+            // 그래프 영역 클리핑
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(padL, padT, graphW, graphH);
+            ctx.clip();
+
+            // 3) 등온선 점선 (체크박스 활성화 시)
+            const showIsotherms = document.getElementById('chkShowIsotherms')?.checked;
+            const pendingLabels = []; // 클리핑 밖에서 라벨 깔끔하게 출력하기 위해 수집
+
+            if (showIsotherms) {
+                const nR = getNR();
+                const isos = [];
+
+                if (state.currentTab === 'cooker') {
+                    isos.push({ C: nR * state.cooker.T0, color: '#38bdf8', label: '시작 27℃ (300K)', targetV: 12.6 });
+                    isos.push({ C: nR * state.cooker.T1, color: '#f59e0b', label: '끝 120℃ (393K)', targetV: 12.2 });
+                } else if (state.currentTab === 'soda') {
+                    const sodaEnd = getSodaEndState();
+                    isos.push({ C: nR * state.soda.T0, color: '#38bdf8', label: `시작 5℃ (${state.soda.T0}K)`, targetV: 14.5 });
+                    isos.push({ C: nR * sodaEnd.T1, color: '#93c5fd', label: `끝 ${(sodaEnd.T1 - 273).toFixed(0)}℃ (${sodaEnd.T1.toFixed(0)}K)`, targetV: 16.5 });
+                } else if (state.currentTab === 'cloud') {
+                    isos.push({ C: nR * state.cloud.T0, color: '#f59e0b', label: '지표 25℃ (298K)', targetV: 10.6 });
+                    isos.push({ C: nR * state.cloud.T_dew, color: '#38bdf8', label: '이슬점 12℃ (285K)', targetV: 11.4 });
+                    isos.push({ C: nR * state.cloud.T1, color: '#93c5fd', label: '상공 -5℃ (268K)', targetV: 13.0 });
+                } else if (state.currentTab === 'foehn') {
+                    const foehn = getFoehnStates();
+                    isos.push({ C: nR * state.foehn.T_peak, color: '#38bdf8', label: '정상 10℃ (283K)', targetV: 11.8 });
+                    isos.push({ C: nR * state.foehn.T0, color: '#a78bfa', label: '동해 20℃ (293K)', targetV: 9.7 });
+                    isos.push({ C: nR * foehn.T_west, color: '#fb923c', label: `영서 ${(foehn.T_west - 273).toFixed(1)}℃`, targetV: 11.4 });
+                } else if (state.currentTab === 'igniter') {
+                    isos.push({ C: nR * state.igniter.T0, color: '#38bdf8', label: '시작 20℃ (293K)', targetV: 10.4 });
+                    isos.push({ C: nR * state.igniter.T_ignite, color: '#f87171', label: '발화점 247℃ (520K)', targetV: 6.2 });
+                    if (state.igniterMode === 'slow') {
+                        const T_slow_end = state.igniter.T0 * Math.pow(state.igniter.V0 / state.igniter.V1, state.igniter.gammaSlow - 1);
+                        isos.push({ C: nR * T_slow_end, color: '#67e8f9', label: `끝 ${(T_slow_end - 273).toFixed(0)}℃ (${T_slow_end.toFixed(0)}K)`, targetV: 4.2 });
+                    } else {
+                        const T_rapid_end = state.igniter.T0 * Math.pow(state.igniter.V0 / state.igniter.V1, GAMMA - 1);
+                        isos.push({ C: nR * T_rapid_end, color: '#fbbf24', label: `끝 ${(T_rapid_end - 273).toFixed(0)}℃ (${T_rapid_end.toFixed(0)}K)`, targetV: 3.4 });
+                    }
+                }
+
+                isos.forEach(iso => {
+                    ctx.save();
+                    ctx.strokeStyle = iso.color;
+                    ctx.globalAlpha = 0.72;
+                    ctx.lineWidth = 1.5;
+                    ctx.setLineDash([5, 4]);
+                    ctx.beginPath();
+                    let started = false;
+                    let bestX = 0, bestY = 0, minDiff = 9999;
+
+                    const steps = 120;
+                    for (let i = 0; i <= steps; i++) {
+                        const v = Math.max(0.2, cfg.minV + (i / steps) * (cfg.maxV - cfg.minV));
+                        const p = iso.C / v;
+                        const x = toX(v);
+                        const y = toY(p);
+                        if (!started) { ctx.moveTo(x, y); started = true; }
+                        else ctx.lineTo(x, y);
+
+                        if (p >= cfg.minP && p <= cfg.maxP) {
+                            const diff = Math.abs(v - iso.targetV);
+                            if (diff < minDiff) {
+                                minDiff = diff;
+                                bestX = x;
+                                bestY = y;
+                            }
+                        }
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+
+                    if (bestX > 0) {
+                        pendingLabels.push({ text: iso.label, x: bestX, y: bestY, color: iso.color });
+                    }
+                });
+            }
+
+            // 4) 상태 변화 경로 계산 헬퍼
+            function getPointAtProgress(t) {
+                if (state.currentTab === 'cooker') {
+                    const V = state.cooker.V0;
+                    const P = state.cooker.P0 + t * (state.cooker.P1 - state.cooker.P0);
+                    return { P, V };
+                } else if (state.currentTab === 'soda') {
+                    const end = getSodaEndState();
+                    const V = state.soda.V0 + t * (end.V1 - state.soda.V0);
+                    const P = end.P0 * Math.pow(state.soda.V0 / V, GAMMA);
+                    return { P, V };
+                } else if (state.currentTab === 'cloud') {
+                    const nR = getNR('cloud');
+                    const T = state.cloud.T0 + t * (state.cloud.T1 - state.cloud.T0);
+                    const P = state.cloud.P0 * Math.pow(T / state.cloud.T0, GAMMA / (GAMMA - 1));
+                    const V = (nR * T) / P;
+                    return { P, V };
+                } else if (state.currentTab === 'foehn') {
+                    const foehn = getFoehnStates();
+                    if (t <= 0.5) {
+                        const st = t / 0.5;
+                        const T = state.foehn.T0 + st * (state.foehn.T_peak - state.foehn.T0);
+                        const P = state.foehn.P_sea + st * (state.foehn.P_peak - state.foehn.P_sea);
+                        const V = (foehn.nR * T) / P;
+                        return { P, V };
+                    } else {
+                        const st = (t - 0.5) / 0.5;
+                        const P = state.foehn.P_peak + st * (state.foehn.P_sea - state.foehn.P_peak);
+                        const V = foehn.V_peak * Math.pow(state.foehn.P_peak / P, 1 / GAMMA);
+                        return { P, V };
+                    }
+                } else {
+                    const V = state.igniter.V0 - t * (state.igniter.V0 - state.igniter.V1);
+                    const g = state.igniterMode === 'slow' ? state.igniter.gammaSlow : GAMMA;
+                    const P = state.igniter.P0 * Math.pow(state.igniter.V0 / V, g);
+                    return { P, V };
+                }
+            }
+
+            // 5) 곡선 아래 일(W) 면적 하이라이트
+            const bottomY = toY(cfg.minP);
+            const pathSteps = 44;
+            if (state.currentTab === 'foehn') {
+                // 1구간 (동해 → 정상: 파랑 팽창 일 W1 > 0)
+                const t1Max = Math.min(0.5, state.progress);
+                if (t1Max > 0.005) {
+                    const pts1 = [];
+                    for (let i = 0; i <= 24; i++) pts1.push(getPointAtProgress((i / 24) * t1Max));
+                    ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+                    ctx.beginPath();
+                    ctx.moveTo(toX(pts1[0].V), bottomY);
+                    pts1.forEach(pt => ctx.lineTo(toX(pt.V), toY(pt.P)));
+                    ctx.lineTo(toX(pts1[pts1.length - 1].V), bottomY);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                // 2구간 (정상 → 영서: 주황 압축 일 W2 < 0)
+                if (state.progress > 0.505) {
+                    const pts2 = [];
+                    for (let i = 0; i <= 24; i++) pts2.push(getPointAtProgress(0.5 + (i / 24) * (state.progress - 0.5)));
+                    ctx.fillStyle = 'rgba(251, 146, 60, 0.26)';
+                    ctx.beginPath();
+                    ctx.moveTo(toX(pts2[0].V), bottomY);
+                    pts2.forEach(pt => ctx.lineTo(toX(pt.V), toY(pt.P)));
+                    ctx.lineTo(toX(pts2[pts2.length - 1].V), bottomY);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            } else if (state.currentTab !== 'cooker' && state.progress > 0.005) {
+                const pts = [];
+                for (let i = 0; i <= pathSteps; i++) pts.push(getPointAtProgress((i / pathSteps) * state.progress));
+                ctx.fillStyle = state.currentTab === 'igniter' ? 'rgba(251, 146, 60, 0.22)' : 'rgba(56, 189, 248, 0.22)';
+                ctx.beginPath();
+                ctx.moveTo(toX(pts[0].V), bottomY);
+                pts.forEach(pt => ctx.lineTo(toX(pt.V), toY(pt.P)));
+                ctx.lineTo(toX(pts[pts.length - 1].V), bottomY);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            // 전체 예정 경로를 옅은 실선으로 미리 표시 (학생들이 전체 궤적을 감 잡기 좋음)
+            ctx.save();
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let i = 0; i <= 40; i++) {
+                const pt = getPointAtProgress(i / 40);
+                if (i === 0) ctx.moveTo(toX(pt.V), toY(pt.P));
+                else ctx.lineTo(toX(pt.V), toY(pt.P));
+            }
+            ctx.stroke();
+            ctx.restore();
+
+            // 6) 실시간 궤적 그리기
+            const drawSegment = (tStart, tEnd, strokeColor) => {
+                if (tEnd <= tStart) return;
+                ctx.save();
+                ctx.strokeStyle = strokeColor;
+                ctx.lineWidth = 3.2;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                for (let i = 0; i <= 32; i++) {
+                    const t = tStart + (i / 32) * (tEnd - tStart);
+                    const pt = getPointAtProgress(t);
+                    if (i === 0) ctx.moveTo(toX(pt.V), toY(pt.P));
+                    else ctx.lineTo(toX(pt.V), toY(pt.P));
+                }
+                ctx.stroke();
+
+                // 중간 방향 화살표 (궤적이 어느 정도 진행됐을 때)
+                if (tEnd - tStart > 0.12) {
+                    const tm = (tStart + tEnd) / 2;
+                    const pA = getPointAtProgress(tm - 0.02);
+                    const pB = getPointAtProgress(tm + 0.02);
+                    const ang = Math.atan2(toY(pB.P) - toY(pA.P), toX(pB.V) - toX(pA.V));
+                    const mx = toX(pB.V);
+                    const my = toY(pB.P);
+                    ctx.fillStyle = strokeColor;
+                    ctx.translate(mx, my);
+                    ctx.rotate(ang);
+                    ctx.beginPath();
+                    ctx.moveTo(5, 0);
+                    ctx.lineTo(-5, -4.5);
+                    ctx.lineTo(-5, 4.5);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                ctx.restore();
+            };
+
+            if (state.currentTab === 'foehn') {
+                drawSegment(0, Math.min(0.5, state.progress), '#38bdf8');
+                if (state.progress > 0.5) drawSegment(0.5, state.progress, '#fb923c');
+            } else {
+                const segColor = state.currentTab === 'igniter' && state.igniterMode === 'rapid' ? '#fb923c' : '#38bdf8';
+                drawSegment(0, state.progress, segColor);
+            }
+
+            // 구름 생성 탭: 이슬점 도달 마커 표시
+            if (state.currentTab === 'cloud') {
+                const tDew = state.cloud.altDew / state.cloud.altMax; // 0.4333
+                const dewPt = getPointAtProgress(tDew);
+                ctx.fillStyle = '#e0f2fe';
+                ctx.strokeStyle = '#0284c7';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(toX(dewPt.V), toY(dewPt.P), 4.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                pendingLabels.push({ text: '구름 형성(12℃)', x: toX(dewPt.V), y: toY(dewPt.P) - 16, color: '#bae6fd' });
+            }
+
+            // 시작점 마커
+            const startPt = getPointAtProgress(0);
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath();
+            ctx.arc(toX(startPt.V), toY(startPt.P), 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 높새바람 정상점 마커
+            if (state.currentTab === 'foehn') {
+                const peakPt = getPointAtProgress(0.5);
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath();
+                ctx.arc(toX(peakPt.V), toY(peakPt.P), 4.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 현재 상태 이동 점 (펄스 링 효과)
+            const curPt = getPointAtProgress(state.progress);
+            const curX = toX(curPt.V);
+            const curY = toY(curPt.P);
+            const pulse = 9 + Math.sin(performance.now() * 0.006) * 2.5;
+
+            const isIgnitedNow = state.currentTab === 'igniter' && state.T >= state.igniter.T_ignite;
+            ctx.fillStyle = isIgnitedNow ? 'rgba(249, 115, 22, 0.42)' : 'rgba(239, 68, 68, 0.35)';
+            ctx.beginPath();
+            ctx.arc(curX, curY, pulse, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = isIgnitedNow ? '#fef08a' : '#ef4444';
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(curX, curY, 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.restore(); // 클리핑 해제
+
+            // 7) 등온선/마커 라벨 렌더링 (겹침 방지 배경 필 + 경계 내 정렬)
+            pendingLabels.forEach(lb => {
+                const clampedX = Math.max(padL + 52, Math.min(w - padR - 52, lb.x));
+                const clampedY = Math.max(padT + 12, Math.min(h - padB - 12, lb.y));
+                drawPillLabel(ctx, lb.text, clampedX, clampedY, 'rgba(2, 6, 23, 0.85)', lb.color, 'rgba(148, 163, 184, 0.25)', 'center', 'bold 9px Pretendard');
+            });
+
+            // 8) 현재점 실시간 좌표 툴팁
+            const tipX = curX + 12 > w - padR - 72 ? curX - 10 : curX + 10;
+            const tipAlign = curX + 12 > w - padR - 72 ? 'right' : 'left';
+            const tipY = Math.max(padT + 14, curY - 14);
+            drawPillLabel(ctx, `(${curPt.V.toFixed(1)}L, ${curPt.P.toFixed(0)}kPa)`, tipX, tipY, 'rgba(15, 23, 42, 0.92)', '#f8fafc', 'rgba(248, 113, 113, 0.5)', tipAlign, 'bold 9.5px Pretendard');
+        }
+
+        // =========================================================================
+        // 핵심 물리 연산 (Q = ΔU + W, 1 kPa·L = 1 J 정밀 검증)
+        // =========================================================================
+        function updatePhysics() {
+            const t = state.progress;
+
+            if (state.currentTab === 'cooker') {
+                const c = state.cooker;
+                const nR = (c.P0 * c.V0) / c.T0;
+                state.V = c.V0;
+                state.T = c.T0 + t * (c.T1 - c.T0);
+                state.P = (nR * state.T) / state.V;
+
+                state.dU = CV_FACTOR * nR * (state.T - c.T0);
+                state.W = 0;
+                state.Q = state.dU;
+
+            } else if (state.currentTab === 'soda') {
+                const s = state.soda;
+                const end = getSodaEndState();
+                const nR = (end.P0 * s.V0) / s.T0;
+
+                state.V = s.V0 + t * (end.V1 - s.V0);
+                state.P = end.P0 * Math.pow(s.V0 / state.V, GAMMA);
+                state.T = (state.P * state.V) / nR;
+
+                state.Q = 0;
+                state.dU = CV_FACTOR * nR * (state.T - s.T0);
+                state.W = -state.dU; // ∫PdV 와 정확히 일치
+
+            } else if (state.currentTab === 'cloud') {
+                const c = state.cloud;
+                const nR = (c.P0 * c.V0) / c.T0;
+
+                state.T = c.T0 + t * (c.T1 - c.T0);
+                state.P = c.P0 * Math.pow(state.T / c.T0, GAMMA / (GAMMA - 1));
+                state.V = (nR * state.T) / state.P;
+
+                state.Q = 0;
+                state.dU = CV_FACTOR * nR * (state.T - c.T0);
+                state.W = -state.dU;
+
+            } else if (state.currentTab === 'foehn') {
+                const f = state.foehn;
+                const foehn = getFoehnStates();
+
+                if (t <= 0.5) {
+                    const st = t / 0.5;
+                    state.T = f.T0 + st * (f.T_peak - f.T0);
+                    state.P = f.P_sea + st * (f.P_peak - f.P_sea);
+                    state.V = (foehn.nR * state.T) / state.P;
+
+                    state.Q1 = 0;
+                    state.dU1 = CV_FACTOR * foehn.nR * (state.T - f.T0);
+                    state.W1 = -state.dU1;
+
+                    state.Q2 = 0;
+                    state.dU2 = 0;
+                    state.W2 = 0;
+                } else {
+                    const st = (t - 0.5) / 0.5;
+                    state.P = f.P_peak + st * (f.P_sea - f.P_peak);
+                    state.V = foehn.V_peak * Math.pow(f.P_peak / state.P, 1 / GAMMA);
+                    state.T = (state.P * state.V) / foehn.nR;
+
+                    state.Q1 = 0;
+                    state.dU1 = CV_FACTOR * foehn.nR * (f.T_peak - f.T0);
+                    state.W1 = -state.dU1;
+
+                    state.Q2 = 0;
+                    state.dU2 = CV_FACTOR * foehn.nR * (state.T - f.T_peak);
+                    state.W2 = -state.dU2;
+                }
+
+                state.Q = 0;
+                state.dU = state.dU1 + state.dU2;
+                state.W = state.W1 + state.W2;
+
+            } else if (state.currentTab === 'igniter') {
+                const ig = state.igniter;
+                const nR = (ig.P0 * ig.V0) / ig.T0;
+                state.V = ig.V0 - t * (ig.V0 - ig.V1);
+
+                if (state.igniterMode === 'slow') {
+                    const g = ig.gammaSlow;
+                    state.P = ig.P0 * Math.pow(ig.V0 / state.V, g);
+                    state.T = (state.P * state.V) / nR;
+
+                    state.dU = CV_FACTOR * nR * (state.T - ig.T0);
+                    // 폴리트로픽 압축 일: W = (P2*V2 - P1*V1) / (1 - n) < 0
+                    state.W = (state.P * state.V - ig.P0 * ig.V0) / (1 - g);
+                    state.Q = state.dU + state.W; // Q < 0 (열 방출)
+                } else {
+                    state.P = ig.P0 * Math.pow(ig.V0 / state.V, GAMMA);
+                    state.T = (state.P * state.V) / nR;
+
+                    state.Q = 0;
+                    state.dU = CV_FACTOR * nR * (state.T - ig.T0);
+                    state.W = -state.dU;
+                }
+            }
+
+            updateDOMReadouts();
+        }
+
+        // 부호 포맷터
+        function fmtJ(val) {
+            const r = Math.round(val);
+            if (r === 0) return '0 J';
+            return `${r > 0 ? '+' : ''}${r} J`;
+        }
+
+        function setBadge(el, val, posTxt, negTxt, zeroTxt, posCls, negCls) {
+            if (!el) return;
+            if (val > 0.5) {
+                el.innerText = posTxt;
+                el.className = `text-[9px] px-1.5 py-0.5 rounded font-bold ${posCls}`;
+            } else if (val < -0.5) {
+                el.innerText = negTxt;
+                el.className = `text-[9px] px-1.5 py-0.5 rounded font-bold ${negCls}`;
+            } else {
+                el.innerText = zeroTxt;
+                el.className = 'text-[9px] px-1.5 py-0.5 rounded font-bold bg-slate-800 text-slate-400';
+            }
+        }
+
+        function updateDOMReadouts() {
+            // P, V, T 갱신
+            document.getElementById('valP').innerText = `${state.P.toFixed(0)} kPa`;
+            document.getElementById('valV').innerText = `${state.V.toFixed(1)} L`;
+            document.getElementById('valT').innerText = `${state.T.toFixed(0)} K`;
+            document.getElementById('valTC').innerText = `(${(state.T - 273).toFixed(1)}℃)`;
+
+            // 스크러버 동기화
+            document.getElementById('progressScrubber').value = Math.round(state.progress * 1000);
+            document.getElementById('progressPercent').innerText = `${Math.round(state.progress * 100)}%`;
+
+            if (state.currentTab === 'foehn') {
+                document.getElementById('cardQVal1').innerText = fmtJ(state.Q1);
+                document.getElementById('cardUVal1').innerText = fmtJ(state.dU1);
+                document.getElementById('cardWVal1').innerText = fmtJ(state.W1);
+
+                document.getElementById('cardQVal2').innerText = fmtJ(state.Q2);
+                document.getElementById('cardUVal2').innerText = fmtJ(state.dU2);
+                document.getElementById('cardWVal2').innerText = fmtJ(state.W2);
+
+                setBadge(document.getElementById('cardUBadge1'), state.dU1, '온도 상승 (+)', '온도 하강 (-)', '대기 (0)', 'bg-amber-500/20 text-amber-300', 'bg-sky-500/20 text-sky-300');
+                setBadge(document.getElementById('cardWBadge1'), state.W1, '팽창·일 함 (+)', '압축·일 받음 (-)', '대기 (0)', 'bg-blue-500/20 text-blue-300', 'bg-orange-500/20 text-orange-300');
+                setBadge(document.getElementById('cardUBadge2'), state.dU2, '온도 상승 (+)', '온도 하강 (-)', '대기 (0)', 'bg-amber-500/20 text-amber-300', 'bg-sky-500/20 text-sky-300');
+                setBadge(document.getElementById('cardWBadge2'), state.W2, '팽창·일 함 (+)', '압축·일 받음 (-)', '대기 (0)', 'bg-blue-500/20 text-blue-300', 'bg-orange-500/20 text-orange-300');
+
+                const b1 = document.getElementById('foehnStage1Box');
+                const b2 = document.getElementById('foehnStage2Box');
+                if (state.progress <= 0.5) {
+                    b1.className = 'p-2.5 rounded-xl bg-slate-900/95 border-2 border-sky-500/80 shadow-md shadow-sky-500/10 transition-all';
+                    b2.className = 'p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 opacity-55 transition-all';
+                } else {
+                    b1.className = 'p-2.5 rounded-xl bg-slate-900/65 border border-slate-800 opacity-75 transition-all';
+                    b2.className = 'p-2.5 rounded-xl bg-slate-900/95 border-2 border-orange-500/85 shadow-md shadow-orange-500/10 transition-all';
+                }
+            } else {
+                const qEl = document.getElementById('cardQVal');
+                if (!qEl) return;
+                qEl.innerText = fmtJ(state.Q);
+                document.getElementById('cardUVal').innerText = fmtJ(state.dU);
+                document.getElementById('cardWVal').innerText = fmtJ(state.W);
+
+                setBadge(document.getElementById('cardQBadge'), state.Q, '열 흡수 (+)', '열 방출 (-)', '단열 (0)', 'bg-rose-500/20 text-rose-300', 'bg-cyan-500/20 text-cyan-300');
+                setBadge(document.getElementById('cardUBadge'), state.dU, '온도 상승 (+)', '온도 하강 (-)', '등온 (0)', 'bg-amber-500/20 text-amber-300', 'bg-sky-500/20 text-sky-300');
+                setBadge(document.getElementById('cardWBadge'), state.W, '팽창·일 함 (+)', '압축·일 받음 (-)', '등적 (0)', 'bg-blue-500/20 text-blue-300', 'bg-orange-500/20 text-orange-300');
+            }
+        }
+
+        // =========================================================================
+        // 탭 전환 및 컨트롤 바 구성
+        // =========================================================================
+        function buildEnergyCards(tabKey) {
+            const box = document.getElementById('energyCardsContainer');
+            if (tabKey === 'foehn') {
+                const foehn = getFoehnStates();
+                box.innerHTML = `
+                    <div class="space-y-2.5">
+                        <div id="foehnStage1Box" class="p-2.5 rounded-xl bg-slate-900/95 border-2 border-sky-500/80 transition-all">
+                            <div class="text-[11px] font-bold text-sky-400 mb-1.5 flex justify-between items-center">
+                                <span>1구간: 동해 → 정상 (단열 팽창)</span>
+                                <span class="text-[10px] font-mono text-slate-400">20℃ → 10℃</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1.5 text-center">
+                                <div class="p-1.5 rounded-lg bg-slate-950/90 border border-slate-800">
+                                    <div class="text-[9.5px] text-slate-400">열량 (\\(Q_1\\))</div>
+                                    <div id="cardQVal1" class="text-xs font-extrabold text-slate-200 font-mono my-0.5">0 J</div>
+                                    <div class="text-[9px] px-1 py-0.5 rounded bg-slate-800 text-slate-400 font-bold">단열 (0)</div>
+                                </div>
+                                <div class="p-1.5 rounded-lg bg-slate-950/90 border border-amber-500/20">
+                                    <div class="text-[9.5px] text-slate-400">내부 (\\(\\Delta U_1\\))</div>
+                                    <div id="cardUVal1" class="text-xs font-extrabold text-amber-400 font-mono my-0.5">0 J</div>
+                                    <div id="cardUBadge1" class="text-[9px] px-1 py-0.5 rounded bg-slate-800 text-slate-400 font-bold">대기 (0)</div>
+                                </div>
+                                <div class="p-1.5 rounded-lg bg-slate-950/90 border border-blue-500/20">
+                                    <div class="text-[9.5px] text-slate-400">한 일 (\\(W_1\\))</div>
+                                    <div id="cardWVal1" class="text-xs font-extrabold text-blue-400 font-mono my-0.5">0 J</div>
+                                    <div id="cardWBadge1" class="text-[9px] px-1 py-0.5 rounded bg-slate-800 text-slate-400 font-bold">대기 (0)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="foehnStage2Box" class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 opacity-55 transition-all">
+                            <div class="text-[11px] font-bold text-orange-400 mb-1.5 flex justify-between items-center">
+                                <span>2구간: 정상 → 영서 (단열 압축)</span>
+                                <span class="text-[10px] font-mono text-slate-400">10℃ → ${(foehn.T_west - 273).toFixed(1)}℃</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1.5 text-center">
+                                <div class="p-1.5 rounded-lg bg-slate-950/90 border border-slate-800">
+                                    <div class="text-[9.5px] text-slate-400">열량 (\\(Q_2\\))</div>
+                                    <div id="cardQVal2" class="text-xs font-extrabold text-slate-200 font-mono my-0.5">0 J</div>
+                                    <div class="text-[9px] px-1 py-0.5 rounded bg-slate-800 text-slate-400 font-bold">단열 (0)</div>
+                                </div>
+                                <div class="p-1.5 rounded-lg bg-slate-950/90 border border-amber-500/20">
+                                    <div class="text-[9.5px] text-slate-400">내부 (\\(\\Delta U_2\\))</div>
+                                    <div id="cardUVal2" class="text-xs font-extrabold text-amber-400 font-mono my-0.5">0 J</div>
+                                    <div id="cardUBadge2" class="text-[9px] px-1 py-0.5 rounded bg-slate-800 text-slate-400 font-bold">대기 (0)</div>
+                                </div>
+                                <div class="p-1.5 rounded-lg bg-slate-950/90 border border-orange-500/20">
+                                    <div class="text-[9.5px] text-slate-400">한 일 (\\(W_2\\))</div>
+                                    <div id="cardWVal2" class="text-xs font-extrabold text-orange-400 font-mono my-0.5">0 J</div>
+                                    <div id="cardWBadge2" class="text-[9px] px-1 py-0.5 rounded bg-slate-800 text-slate-400 font-bold">대기 (0)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                box.innerHTML = `
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="p-2.5 rounded-xl bg-slate-950/90 border border-rose-500/30">
+                            <div class="text-[10px] text-slate-400">열량 (\\(Q\\))</div>
+                            <div id="cardQVal" class="text-xs sm:text-sm font-extrabold text-rose-400 font-mono my-1">0 J</div>
+                            <div id="cardQBadge" class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-bold">단열 (0)</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-950/90 border border-amber-500/30">
+                            <div class="text-[10px] text-slate-400">내부에너지 (\\(\\Delta U\\))</div>
+                            <div id="cardUVal" class="text-xs sm:text-sm font-extrabold text-amber-400 font-mono my-1">0 J</div>
+                            <div id="cardUBadge" class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-bold">등온 (0)</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-950/90 border border-blue-500/30">
+                            <div class="text-[10px] text-slate-400">한 일 (\\(W\\))</div>
+                            <div id="cardWVal" class="text-xs sm:text-sm font-extrabold text-blue-400 font-mono my-1">0 J</div>
+                            <div id="cardWBadge" class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-bold">등적 (0)</div>
+                        </div>
+                    </div>
+                `;
+            }
+            renderMathSafe(box);
+        }
+
+        function updateIgniterBadges() {
+            const realBadge = document.getElementById('realBadge');
+            const pvBadge = document.getElementById('pvProcessName');
+            const tipEl = document.getElementById('explainTip');
+            const eqEl = document.getElementById('headerEquation');
+
+            if (state.igniterMode === 'slow') {
+                realBadge.innerHTML = '열 손실 압축 (\\(Q < 0\\))';
+                pvBadge.innerHTML = '열 손실 압축 (\\(Q < 0\\))';
+                eqEl.innerHTML = '\\( Q = \\Delta U + W \\quad (Q < 0) \\)';
+                tipEl.innerHTML = '핵심 포인트: 천천히 압축하면 외부로 열이 빠져나가(\\( Q < 0 \\)) 온도가 \\( 59^\\circ\\text{C} \\)에 그쳐 솜에 불이 붙지 않습니다.';
+            } else {
+                realBadge.innerHTML = moduleSpecs.igniter.badge;
+                pvBadge.innerHTML = moduleSpecs.igniter.badge;
+                eqEl.innerHTML = `\\( ${moduleSpecs.igniter.equation} \\)`;
+                tipEl.innerHTML = moduleSpecs.igniter.tip;
+            }
+            renderMathSafe(realBadge);
+            renderMathSafe(pvBadge);
+            renderMathSafe(eqEl);
+            renderMathSafe(tipEl);
+        }
+
+        function changeIgniterMode(mode) {
+            state.igniterMode = mode;
+            state.progress = 0;
+            state.isPlaying = false;
+            document.getElementById('iconAction').className = 'fa-solid fa-play';
+            document.getElementById('txtAction').innerText = mode === 'slow' ? '피스톤 천천히 누르기' : moduleSpecs.igniter.actionTxt;
+            updateIgniterBadges();
+            updatePhysics();
+            renderPVDiagram();
+        }
+
+        function switchTab(tabKey) {
+            state.currentTab = tabKey;
+            state.progress = 0;
+            state.isPlaying = false;
+            state.foehnPeakReached = false;
+
+            // 탭 버튼 활성 스타일
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('tab-active'));
+            const activeId = `tab${tabKey.charAt(0).toUpperCase() + tabKey.slice(1)}`;
+            document.getElementById(activeId)?.classList.add('tab-active');
+
+            // 높새바람 정상 마커 표시 여부
+            document.getElementById('scrubberPeakMarker').classList.toggle('hidden', tabKey !== 'foehn');
+
+            const spec = moduleSpecs[tabKey];
+
+            // 헤더 및 배지 갱신
+            document.getElementById('realTitle').innerText = spec.title;
+            document.getElementById('realIcon').className = `fa-solid ${spec.icon} ${spec.iconColor}`;
+
+            const realBadge = document.getElementById('realBadge');
+            const pvBadge = document.getElementById('pvProcessName');
+            realBadge.innerHTML = spec.badge;
+            pvBadge.innerHTML = spec.badge;
+
+            document.getElementById('txtAction').innerText = (tabKey === 'igniter' && state.igniterMode === 'slow')
+                ? '피스톤 천천히 누르기'
+                : spec.actionTxt;
+            document.getElementById('iconAction').className = 'fa-solid fa-play';
+
+            // 해설 및 팁 갱신
+            document.getElementById('explainContent').innerHTML = spec.explain;
+            document.getElementById('explainTip').innerHTML = spec.tip;
+            document.getElementById('physicsNote').innerHTML = spec.note;
+            document.getElementById('headerEquation').innerHTML = `\\( ${spec.equation} \\)`;
+
+            // 에너지 카드 재구성
+            buildEnergyCards(tabKey);
+
+            // 모듈별 컨트롤 UI 구성
+            const ctrlBox = document.getElementById('moduleControls');
+            if (tabKey === 'cooker') {
+                ctrlBox.innerHTML = `
+                    <span class="text-slate-400 font-medium">가열 세기:</span>
+                    <input type="range" id="sliderPower" min="1" max="3" step="1" value="${state.cookerPower}" class="w-20 accent-amber-500 cursor-pointer">
+                    <span id="lblPower" class="text-amber-400 font-bold w-8 text-center">${['약불','중불','강불'][state.cookerPower-1]}</span>
+                `;
+                document.getElementById('sliderPower').addEventListener('input', (e) => {
+                    state.cookerPower = Number(e.target.value);
+                    document.getElementById('lblPower').innerText = ['약불', '중불', '강불'][state.cookerPower - 1];
+                });
+            } else if (tabKey === 'soda') {
+                ctrlBox.innerHTML = `
+                    <span class="text-slate-400 font-medium">초기 압력:</span>
+                    <input type="range" id="sliderSodaP" min="180" max="350" step="10" value="${state.sodaPStart}" class="w-24 accent-cyan-400 cursor-pointer">
+                    <span id="lblSodaP" class="text-cyan-300 font-mono font-bold w-14 text-right">${state.sodaPStart} kPa</span>
+                `;
+                document.getElementById('sliderSodaP').addEventListener('input', (e) => {
+                    state.sodaPStart = Number(e.target.value);
+                    document.getElementById('lblSodaP').innerText = `${state.sodaPStart} kPa`;
+                    updatePhysics();
+                    renderPVDiagram();
+                });
+            } else if (tabKey === 'igniter') {
+                ctrlBox.innerHTML = `
+                    <span class="text-slate-400 font-medium">압축 속도:</span>
+                    <select id="selectIgniterSpeed" class="bg-slate-800 text-amber-300 border border-slate-600 rounded-lg px-2 py-1 text-xs font-semibold cursor-pointer outline-none">
+                        <option value="rapid" ${state.igniterMode === 'rapid' ? 'selected' : ''}>매우 빠르게 (단열)</option>
+                        <option value="slow" ${state.igniterMode === 'slow' ? 'selected' : ''}>천천히 (열 손실)</option>
+                    </select>
+                `;
+                document.getElementById('selectIgniterSpeed').addEventListener('change', (e) => changeIgniterMode(e.target.value));
+                // 현재 유지 중인 igniterMode에 맞춰 배지 및 팁 즉시 재동기화
+                updateIgniterBadges();
+            } else {
+                ctrlBox.innerHTML = `
+                    <i class="fa-solid fa-sliders text-slate-400"></i>
+                    <span class="text-slate-400">위 <b class="text-sky-300">진행률 바</b>로 구간을 직접 탐색할 수 있습니다.</span>
+                `;
+            }
+
+            // 전체 문서 KaTeX 렌더링 보장
+            renderMathSafe(document.body);
+            updatePhysics();
+            renderPVDiagram();
+        }
+
+        // =========================================================================
+        // HiDPI 캔버스 리사이즈 및 메인 애니메이션 루프
+        // =========================================================================
+        function resizeCanvases() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            const rRect = realCanvas.parentElement.getBoundingClientRect();
+            realSize = { w: Math.max(200, rRect.width), h: Math.max(200, rRect.height) };
+            realCanvas.width = Math.round(realSize.w * dpr);
+            realCanvas.height = Math.round(realSize.h * dpr);
+            realCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const pRect = pvCanvas.parentElement.getBoundingClientRect();
+            pvSize = { w: Math.max(200, pRect.width), h: Math.max(200, pRect.height) };
+            pvCanvas.width = Math.round(pvSize.w * dpr);
+            pvCanvas.height = Math.round(pvSize.h * dpr);
+            pvCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            renderPVDiagram();
+        }
+
+        function animateLoop(timestamp) {
+            if (!state.lastTime) state.lastTime = timestamp;
+            const dt = Math.min(0.05, (timestamp - state.lastTime) / 1000);
+            state.lastTime = timestamp;
+
+            if (state.isPlaying) {
+                // 탭별 자연스러운 진행 속도
+                let rate = 0.24;
+                if (state.currentTab === 'cooker') rate = 0.14 + state.cookerPower * 0.08;
+                else if (state.currentTab === 'soda') rate = 0.42;
+                else if (state.currentTab === 'cloud') rate = 0.20;
+                else if (state.currentTab === 'foehn') rate = 0.17;
+                else if (state.currentTab === 'igniter') rate = state.igniterMode === 'rapid' ? 0.85 : 0.18;
+
+                state.progress += dt * rate;
+
+                // 높새바람 정상(50%) 자동 일시정지
+                if (state.currentTab === 'foehn' && !state.foehnPeakReached && state.progress >= 0.5) {
+                    state.progress = 0.5;
+                    state.isPlaying = false;
+                    state.foehnPeakReached = true;
+                    document.getElementById('iconAction').className = 'fa-solid fa-play';
+                    document.getElementById('txtAction').innerText = '2단계: 산 넘어가기 (단열 압축)';
+                }
+
+                if (state.progress >= 1.0) {
+                    state.progress = 1.0;
+                    state.isPlaying = false;
+                    document.getElementById('iconAction').className = 'fa-solid fa-rotate-right';
+                    document.getElementById('txtAction').innerText = '다시 실행하기';
+                }
+            }
+
+            updatePhysics();
+
+            // 좌측 실생활 시각화 씬 렌더
+            if (state.currentTab === 'cooker') renderCookerScene(dt, state.progress);
+            else if (state.currentTab === 'soda') renderSodaScene(dt, state.progress);
+            else if (state.currentTab === 'cloud') renderCloudScene(dt, state.progress);
+            else if (state.currentTab === 'foehn') renderFoehnScene(dt, state.progress);
+            else if (state.currentTab === 'igniter') renderIgniterScene(dt, state.progress);
+
+            // 우측 P-V 그래프 렌더
+            renderPVDiagram();
+
+            requestAnimationFrame(animateLoop);
+        }
+
+        // =========================================================================
+        // 초기화 및 이벤트 바인딩
+        // =========================================================================
+        window.addEventListener('load', () => {
+            resizeCanvases();
+            window.addEventListener('resize', resizeCanvases);
+
+            // 등온선 체크박스
+            document.getElementById('chkShowIsotherms').addEventListener('change', renderPVDiagram);
+
+            // 타임라인 스크러버 (직접 드래그 탐색)
+            document.getElementById('progressScrubber').addEventListener('input', (e) => {
+                state.isPlaying = false;
+                state.progress = Number(e.target.value) / 1000;
+                if (state.currentTab === 'foehn') {
+                    state.foehnPeakReached = state.progress >= 0.5;
+                    document.getElementById('txtAction').innerText = state.progress >= 1.0
+                        ? '다시 실행하기'
+                        : (state.progress >= 0.5 ? '2단계: 산 넘어가기 (단열 압축)' : '1단계: 정상으로 상승 (단열 팽창)');
+                } else {
+                    document.getElementById('txtAction').innerText = state.progress >= 1.0
+                        ? '다시 실행하기'
+                        : (state.progress > 0 ? '계속 실행' : (state.currentTab === 'igniter' && state.igniterMode === 'slow' ? '피스톤 천천히 누르기' : moduleSpecs[state.currentTab].actionTxt));
+                }
+                document.getElementById('iconAction').className = state.progress >= 1.0 ? 'fa-solid fa-rotate-right' : 'fa-solid fa-play';
+                updatePhysics();
+                renderPVDiagram();
+            });
+
+            // 실행 / 일시정지 버튼
+            document.getElementById('btnAction').addEventListener('click', () => {
+                if (state.progress >= 1.0) {
+                    state.progress = 0;
+                    state.foehnPeakReached = false;
+                }
+                state.isPlaying = !state.isPlaying;
+                const icon = document.getElementById('iconAction');
+                const txt = document.getElementById('txtAction');
+
+                if (state.isPlaying) {
+                    icon.className = 'fa-solid fa-pause';
+                    txt.innerText = '일시정지';
+                } else {
+                    icon.className = 'fa-solid fa-play';
+                    if (state.currentTab === 'foehn') {
+                        txt.innerText = state.progress >= 0.5
+                            ? '2단계: 산 넘어가기 (단열 압축)'
+                            : '1단계: 정상으로 상승 (단열 팽창)';
+                    } else {
+                        txt.innerText = '계속 실행';
+                    }
+                }
+            });
+
+            // 초기화 버튼
+            document.getElementById('btnReset').addEventListener('click', () => {
+                state.progress = 0;
+                state.isPlaying = false;
+                state.foehnPeakReached = false;
+                document.getElementById('iconAction').className = 'fa-solid fa-play';
+                document.getElementById('txtAction').innerText = (state.currentTab === 'igniter' && state.igniterMode === 'slow')
+                    ? '피스톤 천천히 누르기'
+                    : moduleSpecs[state.currentTab].actionTxt;
+                updatePhysics();
+                renderPVDiagram();
+            });
+
+            // 초기 탭 설정 & 수식 렌더 & 루프 시작
+            switchTab('cooker');
+            renderMathSafe(document.body);
+            requestAnimationFrame(animateLoop);
+        });
+    </script>
+</body>
+</html>
